@@ -1,0 +1,4896 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <base href="../">
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0">
+
+<title>TEST – Wildes Hagen</title>
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
+
+<style>
+
+/* ================================
+   GRUNDEINSTELLUNGEN
+   ================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #ffffff;
+}
+
+
+/* ================================
+   GESAMTE APP
+   ================================ */
+
+#app {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ================================
+   INHALTSBEREICH
+   ================================ */
+
+#content {
+    flex: 1;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: white;
+}
+
+
+/* ================================
+   APPACK / WEBSEITEN
+   ================================ */
+
+#anzeige {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    display: block;
+
+    background: white;
+}
+
+
+/* ================================
+   MEHR-SEITE
+   ================================ */
+
+#mehrSeite {
+
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    overflow-y: auto;
+
+    padding:
+        40px
+        30px
+        60px
+        30px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #edf7f2 100%
+        );
+}
+
+
+.mehrTitel {
+
+    margin:
+        0
+        0
+        35px
+        0;
+
+    text-align: center;
+
+    color: #489a70;
+
+    font-size: 38px;
+}
+
+
+/* ================================
+   MEHR BUTTONS
+   ================================ */
+
+.mehrGrid {
+
+    max-width: 950px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 25px;
+}
+
+
+.mehrButton {
+
+    min-height: 170px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    background: white;
+
+    box-shadow:
+        0 4px 16px
+        rgba(0,0,0,0.12);
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 13px;
+
+    font-size: 54px;
+
+    font-weight: bold;
+
+    color: #333333;
+}
+
+
+.mehrButton:active {
+
+    transform:
+        scale(0.97);
+
+}
+
+
+.mehrIcon {
+
+    font-size: 52px;
+
+}
+
+
+.mehrHinweis {
+
+    font-size: 14px;
+
+    font-weight: normal;
+
+    color: #888888;
+
+}
+
+
+/* ================================
+   UNTERE NAVIGATION
+   ================================ */
+
+#navigationBereich {
+
+    background: white;
+
+    padding:
+        8px
+        15px
+        max(
+            8px,
+            env(safe-area-inset-bottom)
+        );
+
+    box-shadow:
+        0 -3px 15px
+        rgba(0,0,0,0.12);
+
+    z-index: 100;
+}
+
+
+#navigation {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    border:
+        2px solid
+        #eeeeee;
+
+    border-radius: 35px;
+
+    padding: 5px;
+
+    background: white;
+}
+
+
+.navButton {
+
+    min-height: 75px;
+
+    border: none;
+
+    border-radius: 28px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 3px;
+
+    color: #222222;
+
+    font-size: 15px;
+}
+
+
+.navIcon {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+}
+
+.navIcon svg {
+    width: 30px;
+    height: 30px;
+    display: block;
+    fill: currentColor;
+}
+
+
+.navButton.aktiv {
+
+    color: #43996f;
+
+    background: #edf7f2;
+
+    font-weight: bold;
+
+}
+
+
+.navButton:active {
+
+    transform:
+        scale(0.95);
+
+}
+
+
+/* ================================
+   HANDY / KLEINERE DISPLAYS
+   ================================ */
+
+@media (max-width:600px) {
+
+    .mehrSeite {
+        padding:
+            25px
+            15px
+            40px
+            15px;
+    }
+
+    .mehrTitel {
+        font-size: 30px;
+        margin-bottom: 22px;
+    }
+
+    .mehrGrid {
+        gap: 14px;
+    }
+
+    .mehrButton {
+
+        min-height: 130px;
+
+        font-size: 34px;
+
+        padding: 10px;
+    }
+
+    .mehrIcon {
+        font-size: 39px;
+    }
+
+    .mehrHinweis {
+        font-size: 12px;
+    }
+
+    .navButton {
+
+        min-height: 63px;
+
+        font-size: 12px;
+    }
+
+    .navIcon,
+    .navIcon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+}
+
+
+/* DORFKARTE */
+#kartenSeite{display:none;width:100%;height:100%;position:relative;background:white;}
+#dorfkarte{width:100%;height:100%;}
+.kartenMarker{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid white;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.leaflet-popup-content{font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.35;}
+.leaflet-popup-content strong{font-size:19px;}
+
+
+/* ================================
+   EIGENE STARTSEITE v0.13.2
+   ================================ */
+
+#startSeite {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #1f3e31;
+}
+
+.startBildEbene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.startBildHaelfte {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+}
+
+.startBildHaelfte.oben { top: 0; }
+.startBildHaelfte.unten { bottom: 0; }
+
+.startBild {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.35s ease-in-out, opacity 1.35s ease-in-out;
+    will-change: transform, opacity;
+}
+
+.startBild.aktuell { transform: translateX(0); opacity: 1; }
+.startBild.naechstesRechts { transform: translateX(100%); opacity: 1; }
+.startBild.naechstesLinks { transform: translateX(-100%); opacity: 1; }
+
+.startBild.rausLinks { transform: translateX(-100%); opacity: .95; }
+.startBild.rausRechts { transform: translateX(100%); opacity: .95; }
+
+.startAbdunklung {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.22) 0%,
+            rgba(0,0,0,.10) 36%,
+            rgba(0,0,0,.18) 100%
+        );
+}
+
+.startVordergrund {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 70px 90px 260px 90px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
+.startHeadline {
+    width: min(94%, 1850px);
+    margin: 0 auto;
+    background: rgba(255,255,255,.94);
+    border-radius: 32px;
+    padding: 18px 26px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.20);
+}
+
+.startHeadline img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.startInfoBereich {
+    margin-top: 70px;
+    width: min(78%, 1500px);
+    display: grid;
+    gap: 34px;
+}
+
+.startKarte {
+    background: rgba(255,255,255,.91);
+    border-radius: 30px;
+    box-shadow: 0 7px 24px rgba(0,0,0,.18);
+    padding: 34px 42px;
+    color: #173a2a;
+    backdrop-filter: blur(4px);
+}
+
+.startDatum {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.startUhrzeit {
+    font-size: 100px;
+    line-height: 1.05;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.startInfoTitel {
+    font-size: 17px;
+    font-weight: 800;
+    color: #3f7f5b;
+    margin-bottom: 12px;
+}
+
+.startInfoWert {
+    font-size: 46px;
+    font-weight: 700;
+}
+
+.startInfoHinweis {
+    font-size: 28px;
+    margin-top: 3px;
+    color: #555;
+}
+
+.startQr {
+    position: absolute;
+    z-index: 4;
+    right: 58px;
+    bottom: 112px;
+    width: min(31vw, 520px);
+    background: rgba(255,255,255,.95);
+    border-radius: 28px;
+    padding: 18px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 26px rgba(0,0,0,.22);
+    text-align: center;
+}
+
+.startQrTitel {
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #256744;
+    margin: 2px 0 7px 0;
+}
+
+.startQr img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+    .startVordergrund {
+        padding: 10px 10px 95px 10px;
+    }
+
+    .startHeadline {
+        width: 98%;
+        padding: 5px 8px;
+        border-radius: 12px;
+    }
+
+    .startInfoBereich {
+        width: 67%;
+        margin-top: 9px;
+        gap: 7px;
+    }
+
+    .startKarte {
+        padding: 9px 11px;
+        border-radius: 12px;
+    }
+
+    .startDatum { font-size: 17px; }
+    .startUhrzeit { font-size: 31px; }
+    .startInfoTitel { font-size: 14px; }
+    .startInfoWert { font-size: 17px; }
+    .startInfoHinweis { font-size: 13px; }
+
+    .startQr {
+        right: 10px;
+        bottom: 95px;
+        width: 30vw;
+        min-width: 185px;
+        padding: 7px;
+        border-radius: 12px;
+    }
+
+    .startQrTitel {
+        font-size: 13px;
+    }
+}
+
+
+/* ================================
+   KIOSK-ANPASSUNGEN v0.9.4.1
+   ================================ */
+
+/* Startseite: mittig und transparenter */
+.startInfoBereich {
+    width: min(82%, 1550px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.startKarte {
+    background: rgba(255,255,255,.72) !important;
+}
+
+.startQr {
+    background: rgba(255,255,255,.80) !important;
+    right: 58px !important;
+    bottom: 112px !important;
+    width: min(31vw, 520px) !important;
+}
+
+/* News / Termine im Appack-iframe ca. 270 % */
+#anzeige {
+    transform: scale(2.70) !important;
+    transform-origin: top left !important;
+    width: 37.037% !important;
+    height: 37.037% !important;
+}
+
+/* Untere Hauptnavigation deutlich größer */
+nav {
+    min-height: 320px !important;
+    padding: 28px 30px !important;
+}
+
+.navButton {
+    min-height: 250px !important;
+    font-size: 60px !important;
+    gap: 18px !important;
+    border-radius: 34px !important;
+}
+
+.navButton svg {
+    width: 96px !important;
+    height: 96px !important;
+}
+
+.navButton span {
+    font-size: 60px !important;
+    font-weight: 800 !important;
+}
+
+/* Mehr-Seite */
+#mehrSeite {
+    padding: 70px 80px 360px 80px !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+}
+
+#mehrSeite h1,
+#mehrSeite h2 {
+    font-size: 74px !important;
+    margin-bottom: 50px !important;
+}
+
+.mehrGrid {
+    gap: 34px !important;
+}
+
+.mehrButton {
+    min-height: 280px !important;
+    font-size: 58px !important;
+    border-radius: 34px !important;
+    padding: 38px 42px !important;
+}
+
+.mehrButton span {
+    font-size: 58px !important;
+}
+
+.mehrIcon {
+    font-size: 82px !important;
+    margin-bottom: 14px !important;
+}
+
+/* Dorfladen-Unterseiten */
+#dorfladenSeite {
+    padding: 70px 80px 360px 80px !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+}
+
+#dorfladenSeite h1,
+#dorfladenSeite h2 {
+    font-size: 72px !important;
+    line-height: 1.15 !important;
+}
+
+#dorfladenSeite h3 {
+    font-size: 52px !important;
+    line-height: 1.2 !important;
+}
+
+#dorfladenSeite p {
+    font-size: 40px !important;
+    line-height: 1.45 !important;
+}
+
+/* Karte */
+#kartenSeite .leaflet-control-zoom a {
+    width: 84px !important;
+    height: 84px !important;
+    line-height: 84px !important;
+    font-size: 52px !important;
+}
+
+.leaflet-popup-content {
+    font-size: 34px !important;
+    line-height: 1.35 !important;
+}
+
+.leaflet-popup-content strong {
+    font-size: 40px !important;
+}
+
+
+/* ================================
+   KIOSK-ANPASSUNGEN v0.9.4.2
+   ================================ */
+
+/* Untere Navigation: mehr Abstand zwischen den vier Buttons */
+nav {
+    gap: 26px !important;
+    padding-left: 44px !important;
+    padding-right: 44px !important;
+}
+
+.navButton {
+    flex: 1 1 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+}
+
+/* News / Termine nochmals 50 % größer:
+   bisher 2.70 -> jetzt 4.05 */
+#anzeige {
+    transform: scale(4.05) !important;
+    transform-origin: top left !important;
+    width: 24.691% !important;
+    height: 24.691% !important;
+}
+
+/* Mehr-Seite nochmals deutlich größer */
+#mehrSeite {
+    padding: 90px 90px 380px 90px !important;
+}
+
+#mehrSeite h1,
+#mehrSeite h2 {
+    font-size: 110px !important;
+    margin-bottom: 70px !important;
+}
+
+.mehrGrid {
+    gap: 46px !important;
+}
+
+.mehrButton {
+    min-height: 410px !important;
+    font-size: 84px !important;
+    border-radius: 40px !important;
+    padding: 50px 48px !important;
+}
+
+.mehrButton span {
+    font-size: 84px !important;
+    line-height: 1.15 !important;
+}
+
+.mehrIcon {
+    font-size: 120px !important;
+    margin-bottom: 18px !important;
+}
+
+/* Unterseiten unter Mehr ebenfalls größer */
+#dorfladenSeite {
+    padding: 90px 90px 380px 90px !important;
+}
+
+#dorfladenSeite h1,
+#dorfladenSeite h2 {
+    font-size: 108px !important;
+    line-height: 1.15 !important;
+}
+
+#dorfladenSeite h3 {
+    font-size: 78px !important;
+    line-height: 1.2 !important;
+}
+
+#dorfladenSeite p,
+#dorfladenSeite li,
+#dorfladenSeite a,
+#dorfladenSeite span {
+    font-size: 58px !important;
+    line-height: 1.5 !important;
+}
+
+#dorfladenSeite .mehrButton {
+    min-height: 360px !important;
+    font-size: 76px !important;
+}
+
+#dorfladenIframe {
+    min-height: 2600px !important;
+}
+
+/* Karte/Popup ebenfalls etwas größer */
+#kartenSeite .leaflet-control-zoom a {
+    width: 110px !important;
+    height: 110px !important;
+    line-height: 110px !important;
+    font-size: 64px !important;
+}
+
+.leaflet-popup-content {
+    font-size: 46px !important;
+    line-height: 1.4 !important;
+}
+
+.leaflet-popup-content strong {
+    font-size: 52px !important;
+}
+
+
+/* ================================
+   KIOSK-ANPASSUNGEN v0.9.5
+   ================================ */
+
+/* Hauptnavigation: deutlich mehr Abstand */
+nav {
+    gap: 70px !important;
+    padding-left: 90px !important;
+    padding-right: 90px !important;
+    justify-content: center !important;
+}
+
+.navButton {
+    flex: 0 1 360px !important;
+    min-width: 300px !important;
+    margin: 0 !important;
+}
+
+/* Mehr-Seite: Hintergrundbilder wie auf Start */
+#mehrSeite {
+    position: relative !important;
+    overflow-y: auto !important;
+    background: transparent !important;
+    padding: 120px 110px 420px 110px !important;
+}
+
+.mehrHintergrund {
+    position: fixed;
+    inset: 0 0 320px 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.mehrBildHaelfte {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+}
+
+.mehrBildHaelfte.oben { top: 0; }
+.mehrBildHaelfte.unten { bottom: 0; }
+
+.mehrBild {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1.35s ease-in-out, opacity 1.35s ease-in-out;
+    will-change: transform, opacity;
+}
+
+.mehrBild.aktuell { transform: translateX(0); opacity: 1; }
+.mehrBild.naechstesRechts { transform: translateX(100%); opacity: 1; }
+.mehrBild.naechstesLinks { transform: translateX(-100%); opacity: 1; }
+.mehrBild.rausLinks { transform: translateX(-100%); opacity: .95; }
+.mehrBild.rausRechts { transform: translateX(100%); opacity: .95; }
+
+.mehrAbdunklung {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.16);
+}
+
+#mehrSeite > *:not(.mehrHintergrund) {
+    position: relative;
+    z-index: 2;
+}
+
+#mehrSeite h1,
+#mehrSeite h2 {
+    font-size: 132px !important;
+    margin-bottom: 90px !important;
+    color: #173a2a !important;
+    background: rgba(255,255,255,.72) !important;
+    border-radius: 34px !important;
+    padding: 24px 40px !important;
+    width: fit-content !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.mehrGrid {
+    gap: 70px !important;
+}
+
+.mehrButton {
+    min-height: 520px !important;
+    font-size: 98px !important;
+    border-radius: 44px !important;
+    padding: 62px 54px !important;
+    background: rgba(255,255,255,.72) !important;
+    backdrop-filter: blur(5px) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18) !important;
+}
+
+.mehrButton span {
+    font-size: 98px !important;
+    line-height: 1.15 !important;
+}
+
+.mehrIcon {
+    font-size: 138px !important;
+    margin-bottom: 24px !important;
+}
+
+/* Dorfladen: transparente Karten/Buttons und nochmals größer */
+#dorfladenSeite {
+    background: transparent !important;
+    padding: 120px 110px 420px 110px !important;
+}
+
+#dorfladenSeite h1,
+#dorfladenSeite h2 {
+    font-size: 122px !important;
+    line-height: 1.15 !important;
+    background: rgba(255,255,255,.72) !important;
+    border-radius: 34px !important;
+    padding: 28px 36px !important;
+}
+
+#dorfladenSeite h3 {
+    font-size: 88px !important;
+}
+
+#dorfladenSeite p,
+#dorfladenSeite li,
+#dorfladenSeite a,
+#dorfladenSeite span {
+    font-size: 66px !important;
+    line-height: 1.5 !important;
+}
+
+#dorfladenSeite .mehrButton {
+    min-height: 470px !important;
+    font-size: 88px !important;
+    background: rgba(255,255,255,.72) !important;
+    backdrop-filter: blur(5px) !important;
+    border-radius: 42px !important;
+}
+
+#dorfladenInhalt {
+    background: rgba(255,255,255,.72) !important;
+    border-radius: 34px !important;
+    padding: 34px !important;
+}
+
+/* Karte: mehr Platz, zentrierter Eindruck */
+#kartenSeite {
+    background: white !important;
+}
+
+#dorfkarte {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#kartenSeite .leaflet-control-zoom a {
+    width: 120px !important;
+    height: 120px !important;
+    line-height: 120px !important;
+    font-size: 70px !important;
+}
+
+.leaflet-popup-content {
+    font-size: 50px !important;
+    line-height: 1.4 !important;
+}
+
+.leaflet-popup-content strong {
+    font-size: 58px !important;
+}
+
+
+/* ================================
+   KIOSK-NAVIGATION v0.9.6
+   ================================ */
+
+#navigation {
+    max-width: 1900px !important;
+    width: calc(100% - 120px) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 90px !important;
+    padding: 22px 48px !important;
+}
+
+.navButton {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 330px !important;
+    justify-self: center !important;
+    gap: 28px !important;
+    padding: 26px 18px !important;
+}
+
+.navIcon,
+.navIcon svg {
+    width: 100px !important;
+    height: 100px !important;
+}
+
+.navButton span {
+    font-size: 58px !important;
+    line-height: 1.1 !important;
+}
+
+
+/* ================================
+   MEHR v0.9.6
+   ================================ */
+
+#mehrSeite {
+    position: relative !important;
+    isolation: isolate !important;
+    background: transparent !important;
+}
+
+.mehrHintergrund {
+    position: absolute !important;
+    inset: 0 !important;
+    min-height: 100% !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+#mehrSeite::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: #eef4f1;
+}
+
+.mehrGrid {
+    gap: 90px !important;
+}
+
+.mehrButton {
+    gap: 42px !important;
+    min-height: 560px !important;
+}
+
+.mehrIcon {
+    margin-bottom: 12px !important;
+}
+
+
+/* ================================
+   DORFLADEN v0.9.6
+   ================================ */
+
+#dorfladenMenue > div {
+    gap: 70px !important;
+}
+
+#dorfladenSeite .mehrButton {
+    min-height: 520px !important;
+    gap: 40px !important;
+    padding: 58px 52px !important;
+    background: rgba(255,255,255,.72) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18) !important;
+}
+
+#dorfladenSeite .mehrIcon {
+    margin-bottom: 10px !important;
+}
+
+
+/* ================================
+   MEHR – ZENTRIERUNG v0.9.7
+   ================================ */
+
+#mehrSeite .mehrGrid {
+    width: min(82%, 1500px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: center !important;
+}
+
+#mehrSeite .mehrButton {
+    width: 100% !important;
+    max-width: 1350px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* ================================
+   STARTSEITE – GRÖSSERE INFOS v0.9.7
+   ================================ */
+
+.startDatum {
+    font-size: 74px !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+}
+
+.startUhrzeit {
+    font-size: 118px !important;
+    line-height: 1.05 !important;
+}
+
+#startWetter {
+    font-size: 64px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+}
+
+.startQr {
+    width: min(36vw, 650px) !important;
+    right: 42px !important;
+    bottom: 108px !important;
+    padding: 20px !important;
+}
+
+.startQrTitel {
+    font-size: 40px !important;
+    line-height: 1.2 !important;
+}
+
+.startQr img {
+    width: 100% !important;
+    height: auto !important;
+}
+
+
+/* ================================
+   KIOSK-ANPASSUNGEN v0.9.8
+   ================================ */
+
+/* Mehr-Seite: kompletter Inhalt wirklich mittig im sichtbaren Bereich */
+#mehrSeite[style*="display: block"] {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding-top: 80px !important;
+    padding-bottom: 360px !important;
+}
+
+#mehrSeite .mehrTitel {
+    width: min(82%, 1500px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+}
+
+#mehrSeite .mehrGrid {
+    width: min(82%, 1500px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    align-content: center !important;
+}
+
+/* Wetterinformation auf der Startseite nochmals größer */
+#startWetter {
+    font-size: 88px !important;
+    line-height: 1.12 !important;
+    font-weight: 850 !important;
+}
+
+
+/* ================================
+   MEHR – ETWAS HÖHER v0.13.2
+   ================================ */
+
+#mehrSeite[style*="display: block"] {
+    justify-content: center !important;
+    transform: none !important;
+}
+
+#mehrSeite .mehrTitel,
+#mehrSeite .mehrGrid {
+    position: relative !important;
+    top: -150px !important;
+}
+
+
+/* ================================
+   MEHR / DORFLADEN v0.13.2
+   ================================ */
+
+/* Die Überschrift "Mehr" bleibt an ihrer normalen Position */
+#mehrSeite .mehrTitel {
+    top: 0 !important;
+}
+
+/* Nur die eigentlichen Unterbuttons etwas höher */
+#mehrSeite .mehrGrid {
+    top: -70px !important;
+}
+
+/* Saisonale Hintergründe auch im Dorfladen */
+#dorfladenSeite {
+    position: relative !important;
+    isolation: isolate !important;
+    background: transparent !important;
+}
+
+.dorfladenHintergrund {
+    position: absolute !important;
+    inset: 0 !important;
+    min-height: 100% !important;
+    z-index: -1 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+.dorfladenBildHaelfte {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    overflow: hidden;
+}
+
+.dorfladenBildHaelfte.oben {
+    top: 0;
+}
+
+.dorfladenBildHaelfte.unten {
+    bottom: 0;
+}
+
+.dorfladenBild {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition:
+        transform 1.35s ease-in-out,
+        opacity 1.35s ease-in-out;
+    will-change: transform, opacity;
+}
+
+.dorfladenBild.aktuell {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.dorfladenBild.naechstesRechts {
+    transform: translateX(100%);
+    opacity: 1;
+}
+
+.dorfladenBild.naechstesLinks {
+    transform: translateX(-100%);
+    opacity: 1;
+}
+
+.dorfladenBild.rausLinks {
+    transform: translateX(-100%);
+    opacity: .95;
+}
+
+.dorfladenBild.rausRechts {
+    transform: translateX(100%);
+    opacity: .95;
+}
+
+.dorfladenAbdunklung {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.16);
+}
+
+#dorfladenSeite > *:not(.dorfladenHintergrund) {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ================================
+   STARTSEITE – NEWS GRÖSSER v0.13.2
+   ================================ */
+
+#startNewsKarte {
+    padding: 42px 46px !important;
+}
+
+#startNewsKarte .startInfoTitel {
+    font-size: 54px !important;
+    margin-bottom: 22px !important;
+}
+
+#startNews {
+    font-size: 72px !important;
+    line-height: 1.18 !important;
+    font-weight: 800 !important;
+}
+
+#startNewsDatum {
+    font-size: 38px !important;
+    line-height: 1.25 !important;
+    margin-top: 18px !important;
+}
+
+#startNewsBild {
+    max-height: 700px !important;
+    border-radius: 28px !important;
+    margin-bottom: 30px !important;
+}
+
+
+/* ================================
+   BUGFIX / LAYOUT v0.13.2
+   ================================ */
+
+/* Überschrift "Mehr" wieder etwas tiefer */
+#mehrSeite .mehrTitel {
+    position: relative !important;
+    top: 95px !important;
+}
+
+/* Nur die Subbuttons leicht nach oben */
+#mehrSeite .mehrGrid {
+    position: relative !important;
+    top: -35px !important;
+}
+
+/* Dorfladen-Hintergrund wirklich sichtbar */
+#dorfladenSeite {
+    position: relative !important;
+    isolation: isolate !important;
+    background: transparent !important;
+    overflow: hidden auto !important;
+}
+
+.dorfladenHintergrund {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+#dorfladenSeite > #dorfladenMenue,
+#dorfladenSeite > #dorfladenInhalt {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Die beiden Bildhälften sollen den kompletten Dorfladen-Hintergrund füllen */
+.dorfladenBildHaelfte {
+    width: 100% !important;
+    height: 50% !important;
+}
+
+.dorfladenBild {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+
+/* ================================
+   OPTIMIERUNGSPAKET v0.13.2
+   ================================ */
+
+:root {
+    --kiosk-card: rgba(255,255,255,.78);
+    --kiosk-card-strong: rgba(255,255,255,.86);
+    --kiosk-border: rgba(255,255,255,.55);
+    --kiosk-shadow: 0 16px 44px rgba(0,0,0,.20);
+    --kiosk-radius: 38px;
+}
+
+.startKarte,
+.startQr {
+    background: var(--kiosk-card) !important;
+    border: 2px solid var(--kiosk-border) !important;
+    border-radius: var(--kiosk-radius) !important;
+    box-shadow: var(--kiosk-shadow) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.startInfoTitel {
+    font-weight: 800 !important;
+}
+
+#startWetter,
+#startNews {
+    color: #173a2a !important;
+}
+
+#mehrSeite .mehrButton,
+#dorfladenSeite .mehrButton {
+    background: var(--kiosk-card) !important;
+    border: 2px solid var(--kiosk-border) !important;
+    border-radius: var(--kiosk-radius) !important;
+    box-shadow: var(--kiosk-shadow) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+#mehrSeite .mehrButton:active,
+#dorfladenSeite .mehrButton:active {
+    transform: scale(.985) !important;
+}
+
+#mehrSeite .mehrTitel {
+    background: var(--kiosk-card-strong) !important;
+    border: 2px solid var(--kiosk-border) !important;
+    box-shadow: var(--kiosk-shadow) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+#dorfladenMenue {
+    width: min(84%, 1550px) !important;
+    margin: 0 auto !important;
+    padding-top: 90px !important;
+}
+
+#dorfladenMenue > h2 {
+    display: block !important;
+    width: fit-content !important;
+    margin: 0 auto 42px auto !important;
+    padding: 26px 42px !important;
+    font-size: 110px !important;
+    line-height: 1.1 !important;
+    color: #173a2a !important;
+    background: var(--kiosk-card-strong) !important;
+    border: 2px solid var(--kiosk-border) !important;
+    border-radius: var(--kiosk-radius) !important;
+    box-shadow: var(--kiosk-shadow) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+#dorfladenMenue > p {
+    display: none !important;
+}
+
+#dorfladenMenue > div {
+    width: 100% !important;
+    gap: 70px !important;
+    margin-top: 40px !important;
+}
+
+#dorfladenText {
+    background: var(--kiosk-card-strong) !important;
+    border: 2px solid var(--kiosk-border) !important;
+    border-radius: var(--kiosk-radius) !important;
+    box-shadow: var(--kiosk-shadow) !important;
+    backdrop-filter: blur(10px) !important;
+    padding: 54px !important;
+}
+
+#verbindungsHinweis {
+    position: fixed;
+    left: 50%;
+    bottom: 350px;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: none;
+    width: min(82%, 1500px);
+    padding: 28px 42px;
+    box-sizing: border-box;
+    border-radius: 30px;
+    background: rgba(255,248,220,.96);
+    border: 3px solid rgba(166,116,0,.35);
+    box-shadow: 0 12px 32px rgba(0,0,0,.20);
+    color: #594200;
+    font-size: 42px;
+    font-weight: 800;
+    text-align: center;
+}
+
+#iframeStatus {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+    box-sizing: border-box;
+    background: rgba(244,248,246,.96);
+    color: #173a2a;
+    font-size: 54px;
+    line-height: 1.3;
+    font-weight: 800;
+    text-align: center;
+}
+
+.statusFehler {
+    color: #7a4d00 !important;
+}
+
+
+/* ================================
+   FEINSCHLIFF v0.13.2
+   ================================ */
+
+/* Karte: Marker füllen immer ihren Leaflet-Icon-Rahmen */
+.kartenMarker {
+    width: 100% !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Mehr: fünf Kacheln wirklich gleich groß */
+#mehrSeite .mehrGrid {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 520px !important;
+    align-items: stretch !important;
+}
+
+#mehrSeite .mehrButton {
+    width: 100% !important;
+    height: 520px !important;
+    min-width: 0 !important;
+    min-height: 520px !important;
+    max-width: none !important;
+    padding: 48px 34px !important;
+}
+
+#mehrSeite .mehrButton:last-child {
+    grid-column: 1 / -1 !important;
+    width: calc((100% - 90px) / 2) !important;
+    justify-self: center !important;
+}
+
+/* Dorfchronik: eigener, breiterer Iframe-Modus.
+   News / Termine bleiben bei der starken Kiosk-Skalierung. */
+#anzeige.iframeChronik {
+    transform: scale(2.0) !important;
+    transform-origin: top left !important;
+    width: 50% !important;
+    height: 50% !important;
+}
+
+
+/* ================================
+   KIOSK-FEINSCHLIFF v0.13.2
+   ================================ */
+
+/* Mehr-Seite: breitere Kacheln und besser passende Schrift */
+#mehrSeite .mehrGrid {
+    width: min(94%, 1840px) !important;
+    max-width: 1840px !important;
+    gap: 46px !important;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr)) !important;
+}
+
+#mehrSeite .mehrButton {
+    height: 500px !important;
+    min-height: 500px !important;
+    padding: 46px 26px !important;
+    gap: 34px !important;
+}
+
+#mehrSeite .mehrButton > span:last-child {
+    width: 100% !important;
+    font-size: clamp(48px, 4vw, 82px) !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+#mehrSeite .mehrIcon {
+    font-size: 118px !important;
+    line-height: 1 !important;
+}
+
+#mehrSeite .mehrButton:last-child {
+    width: calc((100% - 46px) / 2) !important;
+}
+
+/* Karten-Popups: breiter, lesbarer, sinnvolle Wortumbrüche */
+.leaflet-popup-content-wrapper {
+    border-radius: 24px !important;
+}
+
+.leaflet-popup-content {
+    width: min(420px, calc(100vw - 80px)) !important;
+    max-width: min(420px, calc(100vw - 80px)) !important;
+    margin: 22px 26px !important;
+    font-size: clamp(18px, 1.8vw, 34px) !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+}
+
+.kartenPopupTitel {
+    display: block;
+    font-size: clamp(21px, 2.05vw, 39px) !important;
+    line-height: 1.16 !important;
+    font-weight: 800 !important;
+    margin-bottom: 10px !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+}
+
+.kartenPopupText {
+    display: block;
+    font-size: clamp(17px, 1.65vw, 31px) !important;
+    line-height: 1.34 !important;
+    color: #444 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: auto !important;
+}
+
+/* Wetter: kompakte 3-Tage-Vorhersage */
+#startWetterKarte {
+    padding: 32px 38px !important;
+}
+
+.wetterTage {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+}
+
+.wetterTag {
+    min-width: 0 !important;
+    padding: 16px 12px !important;
+    border-radius: 22px !important;
+    background: rgba(255,255,255,.42) !important;
+    text-align: center !important;
+}
+
+.wetterTagName {
+    font-size: clamp(24px, 2vw, 40px) !important;
+    line-height: 1.05 !important;
+    font-weight: 900 !important;
+    color: #256744 !important;
+    margin-bottom: 10px !important;
+}
+
+.wetterSymbol {
+    font-size: clamp(42px, 3.6vw, 72px) !important;
+    line-height: 1 !important;
+    margin-bottom: 6px !important;
+}
+
+.wetterTemperatur {
+    font-size: clamp(30px, 2.7vw, 54px) !important;
+    line-height: 1.05 !important;
+    font-weight: 900 !important;
+    color: #173a2a !important;
+}
+
+.wetterText {
+    font-size: clamp(18px, 1.5vw, 30px) !important;
+    line-height: 1.15 !important;
+    margin-top: 6px !important;
+    color: #2e4d3d !important;
+}
+
+.wetterMinMax {
+    font-size: clamp(17px, 1.35vw, 27px) !important;
+    line-height: 1.1 !important;
+    margin-top: 8px !important;
+    color: #555 !important;
+}
+
+.wetterLaden {
+    grid-column: 1 / -1 !important;
+    font-size: clamp(30px, 2.4vw, 50px) !important;
+    font-weight: 800 !important;
+    color: #173a2a !important;
+}
+
+/* Kleine Begrüßung links neben dem QR-Code */
+.startBegruessung {
+    position: absolute !important;
+    z-index: 4 !important;
+    left: 58px !important;
+    bottom: 112px !important;
+    width: min(42vw, 780px) !important;
+    min-height: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px 30px !important;
+    box-sizing: border-box !important;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,.78) !important;
+    border: 2px solid rgba(255,255,255,.55) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18) !important;
+    backdrop-filter: blur(8px) !important;
+    color: #173a2a !important;
+    font-size: clamp(26px, 2.15vw, 44px) !important;
+    line-height: 1.16 !important;
+    font-weight: 850 !important;
+    text-align: center !important;
+}
+
+
+/* ================================
+   STARTSEITE FEINSCHLIFF v0.13.2
+   ================================ */
+
+/* "Wetter" exakt wie "Neueste Meldung" */
+#startWetterKarte .startInfoTitel {
+    font-size: 54px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 22px !important;
+}
+
+/* Begrüßung etwas breiter – entsprechend dem markierten Bereich */
+.startBegruessung {
+    width: min(48vw, 900px) !important;
+    min-height: 135px !important;
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+}
+
+
+/* ================================
+   DORFMODUS / TAGES-RUHEMODUS v0.13.2
+   08:00–21:00 Uhr, nach 60 Sekunden
+   ================================ */
+
+#ruhemodus {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: none;
+    overflow: hidden;
+    background: #111;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#ruhemodus.aktiv {
+    display: block;
+}
+
+.ruheBild {
+    position: absolute;
+    inset: -2%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.03);
+    opacity: 1;
+    transition:
+        opacity .55s ease,
+        transform 10s ease;
+}
+
+#ruhemodus.aktiv .ruheBild {
+    transform: scale(1.08);
+}
+
+.ruheAbdunklung {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.22) 0%,
+            rgba(0,0,0,.06) 40%,
+            rgba(0,0,0,.42) 100%
+        );
+}
+
+.ruheKopf {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 72px;
+    transform: translateX(-50%);
+    width: min(78%, 1450px);
+    padding: 16px 24px;
+    box-sizing: border-box;
+    border-radius: 34px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 14px 42px rgba(0,0,0,.24);
+}
+
+.ruheKopf img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ruheTermin {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -42%);
+    display: none;
+    width: min(82%, 1600px);
+    padding: 64px 72px;
+    box-sizing: border-box;
+    border-radius: 46px;
+    background: rgba(255,255,255,.88);
+    border: 2px solid rgba(255,255,255,.62);
+    box-shadow: 0 18px 55px rgba(0,0,0,.28);
+    backdrop-filter: blur(12px);
+    color: #173a2a;
+    text-align: center;
+}
+
+.ruheTermin.sichtbar {
+    display: block;
+}
+
+.ruheTerminLabel {
+    font-size: clamp(34px, 2.5vw, 54px);
+    line-height: 1.05;
+    font-weight: 900;
+    color: #43996f;
+    margin-bottom: 28px;
+}
+
+.ruheTerminDatum {
+    font-size: clamp(46px, 3.6vw, 78px);
+    line-height: 1.08;
+    font-weight: 900;
+    margin-bottom: 26px;
+}
+
+.ruheTerminTitel {
+    font-size: clamp(66px, 5.4vw, 118px);
+    line-height: 1.04;
+    font-weight: 900;
+    text-wrap: balance;
+}
+
+.ruheTerminUntertitel {
+    font-size: clamp(34px, 2.6vw, 58px);
+    line-height: 1.18;
+    font-weight: 700;
+    margin-top: 28px;
+    color: #355846;
+    text-wrap: balance;
+}
+
+.ruheTerminOrt {
+    font-size: clamp(28px, 2.1vw, 48px);
+    line-height: 1.18;
+    margin-top: 28px;
+    color: #4f5e56;
+    text-wrap: balance;
+}
+
+.ruheHinweis {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%);
+    width: min(82%, 1500px);
+    padding: 24px 36px;
+    box-sizing: border-box;
+    border-radius: 28px;
+    background: rgba(255,255,255,.80);
+    box-shadow: 0 12px 36px rgba(0,0,0,.22);
+    color: #173a2a;
+    font-size: clamp(28px, 2.15vw, 46px);
+    line-height: 1.15;
+    font-weight: 850;
+    text-align: center;
+    backdrop-filter: blur(9px);
+}
+
+</style>
+
+<style>
+#testumgebungHinweis {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 999999;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(20,20,20,.78);
+    color: #fff;
+    font: 700 16px/1.1 Arial, sans-serif;
+    letter-spacing: .04em;
+    pointer-events: none;
+}
+</style>
+
+</head>
+
+
+<body>
+<div id="testumgebungHinweis">TESTUMGEBUNG</div>
+
+
+<div id="app">
+
+<div id="verbindungsHinweis">
+    Keine Internetverbindung – lokale Inhalte bleiben verfügbar.
+</div>
+
+<div id="ruhemodus" aria-hidden="true">
+    <div id="ruheBild" class="ruheBild"></div>
+    <div class="ruheAbdunklung"></div>
+
+    <div class="ruheKopf">
+        <img
+            src="images/headline.png"
+            alt="Hagen und Wildewiese"
+        >
+    </div>
+
+    <div id="ruheTermin" class="ruheTermin">
+        <div class="ruheTerminLabel">
+            Demnächst im Dorf
+        </div>
+
+        <div id="ruheTerminDatum" class="ruheTerminDatum"></div>
+        <div id="ruheTerminTitel" class="ruheTerminTitel"></div>
+        <div id="ruheTerminUntertitel" class="ruheTerminUntertitel"></div>
+        <div id="ruheTerminOrt" class="ruheTerminOrt"></div>
+    </div>
+
+    <div class="ruheHinweis">
+        Bildschirm berühren zum Starten
+    </div>
+</div>
+
+
+<!-- ================================
+     INHALT
+     ================================ -->
+
+<main id="content">
+
+
+    
+    <!-- ============================
+         EIGENE STARTSEITE v0.13.2
+         ============================ -->
+
+    <div id="startSeite">
+
+        <div class="startBildEbene">
+            <div class="startBildHaelfte oben">
+                <div id="startObenAktuell" class="startBild aktuell"
+                     style="background-image:url('images/start_1.png');"></div>
+                <div id="startObenNeu" class="startBild naechstesRechts"
+                     style="background-image:url('images/start_2.png');"></div>
+            </div>
+
+            <div class="startBildHaelfte unten">
+                <div id="startUntenAktuell" class="startBild aktuell"
+                     style="background-image:url('images/start_3.png');"></div>
+                <div id="startUntenNeu" class="startBild naechstesLinks"
+                     style="background-image:url('images/start_4.png');"></div>
+            </div>
+        </div>
+
+        <div class="startAbdunklung"></div>
+
+        <div class="startVordergrund">
+            <div class="startHeadline">
+                <img
+                    src="images/headline.png"
+                    alt="Wildes Hagen – Hagen und Wildewiese"
+                >
+            </div>
+
+            <div class="startInfoBereich">
+                <div class="startKarte">
+                    <div id="startDatum" class="startDatum"></div>
+                    <div id="startUhrzeit" class="startUhrzeit"></div>
+                </div>
+
+                <div class="startKarte" id="startWetterKarte">
+                    <div class="startInfoTitel">Wetter</div>
+
+                    <div id="startWetter" class="wetterTage">
+                        <div class="wetterLaden">
+                            Wetter wird geladen …
+                        </div>
+                    </div>
+                </div>
+
+                <div class="startKarte" id="startNewsKarte">
+                    <div class="startInfoTitel">Neueste Meldung</div>
+
+                    <img
+                        id="startNewsBild"
+                        alt=""
+                        style="
+                            display:none;
+                            width:100%;
+                            max-height:520px;
+                            object-fit:cover;
+                            border-radius:22px;
+                            margin:10px 0 24px 0;
+                        "
+                    >
+
+                    <div id="startNews" class="startInfoWert">
+                        Neueste Meldung wird geladen …
+                    </div>
+
+                    <div
+                        id="startNewsDatum"
+                        class="startInfoHinweis">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="startBegruessung" class="startBegruessung">
+            Willkommen in Hagen und Wildewiese
+        </div>
+
+        <div class="startQr">
+            <div class="startQrTitel">
+                Wildes Hagen App herunterladen
+            </div>
+            <img
+                src="images/qr_store.png"
+                alt="QR-Code für die Wildes Hagen App – App Store und Google Play"
+            >
+        </div>
+
+    </div>
+
+
+    <div id="iframeStatus">
+        Inhalt wird geladen …
+    </div>
+
+    <iframe
+        id="anzeige"
+        src="about:blank">
+    </iframe>
+
+
+
+    <!-- ============================
+         UNSERE EIGENE MEHR-SEITE
+         ============================ -->
+
+    <div id="mehrSeite">
+        <div class="mehrHintergrund" aria-hidden="true">
+            <div class="mehrBildHaelfte oben">
+                <div id="mehrObenAktuell" class="mehrBild aktuell"
+                     style="background-image:url('images/start_1.png');"></div>
+                <div id="mehrObenNeu" class="mehrBild naechstesRechts"
+                     style="background-image:url('images/start_3.png');"></div>
+            </div>
+            <div class="mehrBildHaelfte unten">
+                <div id="mehrUntenAktuell" class="mehrBild aktuell"
+                     style="background-image:url('images/start_2.png');"></div>
+                <div id="mehrUntenNeu" class="mehrBild naechstesLinks"
+                     style="background-image:url('images/start_4.png');"></div>
+            </div>
+            <div class="mehrAbdunklung"></div>
+        </div>
+
+
+
+        <h1 class="mehrTitel">
+
+            Mehr
+
+        </h1>
+
+
+        <div class="mehrGrid">
+
+<!-- DORFLADEN -->
+
+            <button
+                class="mehrButton"
+                onclick="zeigeDorfladen()">
+
+                <span class="mehrIcon">
+                    🛒
+                </span>
+
+                <span>
+                    Dorfladen
+                </span>
+
+            </button>
+
+
+
+            <!-- VEREINE -->
+
+            <button
+                class="mehrButton"
+                onclick="zeigeVereine()">
+
+                <span class="mehrIcon">
+                    👥
+                </span>
+
+                <span>
+                    Vereine
+                </span>
+
+            </button>
+
+
+
+            <!-- DORFCHRONIK -->
+
+            <button
+                class="mehrButton"
+                onclick="zeigeChronik()">
+
+                <span class="mehrIcon">
+                    📖
+                </span>
+
+                <span>
+                    Dorfchronik
+                </span>
+
+            </button>
+
+
+
+            <!-- KARTE -->
+
+            <button
+                class="mehrButton"
+                onclick="zeigeKarte()">
+
+                <span class="mehrIcon">
+                    🗺️
+                </span>
+
+                <span>
+                    Karte
+                </span>
+
+            </button>
+
+
+
+            <!-- STAMMTISCHE -->
+
+            <button
+                class="mehrButton"
+                onclick="zeigeStammtische()">
+
+                <span class="mehrIcon">
+                    🍻
+                </span>
+
+                <span>
+                    Stammtische
+                </span>
+
+            </button>
+
+</div>
+
+    </div>
+
+    <div id="kartenSeite"><div id="dorfkarte"></div></div>
+
+    <!-- ============================
+         DORFLADEN
+         ============================ -->
+
+    <div id="dorfladenSeite" style="
+        display:none;
+        width:100%;
+        height:100%;
+        overflow:auto;
+        background:white;
+        padding:24px;
+        box-sizing:border-box;
+    ">
+        <div class="dorfladenHintergrund" aria-hidden="true">
+            <div class="dorfladenBildHaelfte oben">
+                <div id="dorfladenObenAktuell"
+                     class="dorfladenBild aktuell"></div>
+                <div id="dorfladenObenNeu"
+                     class="dorfladenBild naechstesRechts"></div>
+            </div>
+
+            <div class="dorfladenBildHaelfte unten">
+                <div id="dorfladenUntenAktuell"
+                     class="dorfladenBild aktuell"></div>
+                <div id="dorfladenUntenNeu"
+                     class="dorfladenBild naechstesLinks"></div>
+            </div>
+
+            <div class="dorfladenAbdunklung"></div>
+        </div>
+
+        <div id="dorfladenMenue">
+            <h2 style="margin-top:0;">Dorfladen Hagen</h2>
+
+            <p style="font-size:18px; line-height:1.45;">
+                Bitte gewünschten Bereich auswählen.
+            </p>
+
+            <div style="
+                display:grid;
+                grid-template-columns:1fr 1fr;
+                gap:16px;
+                margin-top:22px;
+            ">
+<button class="mehrButton" onclick="zeigeDorfladenInhalt('sortiment')">
+                    <span class="mehrIcon">🧺</span>
+                    <span>Sortiment</span>
+                </button>
+
+                <button class="mehrButton" onclick="zeigeDorfladenInhalt('steckbrief')">
+                    <span class="mehrIcon">ℹ️</span>
+                    <span>Steckbrief</span>
+                </button>
+
+                <button class="mehrButton" onclick="zeigeDorfladenInhalt('geschenkkoerbe')">
+                    <span class="mehrIcon">🎁</span>
+                    <span>Geschenkkörbe</span>
+                </button>
+
+                <button class="mehrButton" onclick="zeigeMehr()">
+                    <span class="mehrIcon">←</span>
+                    <span>Zurück zu Mehr</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="dorfladenInhalt" style="display:none;">
+<div id="dorfladenText" style="
+                font-size:18px;
+                line-height:1.55;
+                padding-bottom:30px;
+            "></div>
+
+            <iframe
+                id="dorfladenIframe"
+                title="Dorfladen Sortiment"
+                style="
+                    display:none;
+                    width:100%;
+                    height:calc(100vh - 210px);
+                    min-height:650px;
+                    border:0;
+                    background:white;
+                ">
+            </iframe>
+        </div>
+    </div>
+
+</main>
+
+
+
+<!-- ================================
+     NAVIGATION
+     ================================ -->
+
+<div id="navigationBereich">
+
+
+<nav id="navigation">
+
+
+    <!-- START -->
+
+    <button
+        id="nav-start"
+        class="navButton aktiv"
+        onclick="zeigeStart()">
+
+        <span class="navIcon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3L4 10h2v9h5v-5h2v5h5v-9h2L12 3z"/>
+                </svg>
+        </span>
+
+        <span>
+            Start
+        </span>
+
+    </button>
+
+
+
+    <!-- NEWS -->
+
+    <button
+        id="nav-news"
+        class="navButton"
+        onclick="zeigeNews()">
+
+        <span class="navIcon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4h16v12H8l-4 4V4zm4 4h8v2H8V8zm0 4h6v2H8v-2z"/>
+                </svg>
+        </span>
+
+        <span>
+            News
+        </span>
+
+    </button>
+
+
+
+    <!-- TERMINE -->
+
+    <button
+        id="nav-termine"
+        class="navButton"
+        onclick="zeigeTermine()">
+
+        <span class="navIcon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 2h2v2h6V2h2v2h3v17H4V4h3V2zm11 7H6v10h12V9z"/>
+                </svg>
+        </span>
+
+        <span>
+            Termine
+        </span>
+
+    </button>
+
+
+
+    <!-- MEHR -->
+
+    <button
+        id="nav-mehr"
+        class="navButton"
+        onclick="zeigeMehr()">
+
+        <span class="navIcon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="5" cy="12" r="2"/>
+                    <circle cx="12" cy="12" r="2"/>
+                    <circle cx="19" cy="12" r="2"/>
+                </svg>
+        </span>
+
+        <span>
+            Mehr
+        </span>
+
+    </button>
+
+
+</nav>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* ================================
+   ADRESSEN
+   ================================ */
+
+const urls = {
+
+
+start:
+    "about:blank",
+
+
+    news:
+    "https://shorturl.appack.de/sundern_Application_1765195867222",
+
+
+    termine:
+    "https://shorturl.appack.de/sundern_Application_1663675240711?calendarIds=",
+vereine:
+    "https://appack.de/rest-api/drender/6374f7dce4b08baba4be8855",
+
+
+    chronik:
+    "https://freiheit-hagen.de/unsere-doerfer/dorfchronik/",
+
+
+    stammtische:
+    "https://cdn.appack.de/sundern/html/Stammtischhistorie.html"
+};
+
+
+
+/* ================================
+   STARTSEITE v0.13.2
+   ================================ */
+
+
+/* ================================
+   SAISONALE HINTERGRUNDBILDER v0.13.2
+
+   Winter:    Dezember / Januar / Februar
+   Frühling:  März / April / Mai
+   Sommer:    Juni / Juli / August
+   Herbst:    September / Oktober / November
+   ================================ */
+
+const saisonBilder = {
+
+    winter: [
+        "images/seasons/winter/winter_01.jpg",
+        "images/seasons/winter/winter_02.jpg",
+        "images/seasons/winter/winter_03.jpg",
+        "images/seasons/winter/winter_04.jpg",
+        "images/seasons/winter/winter_05.jpg",
+        "images/seasons/winter/winter_06.jpg",
+        "images/seasons/winter/winter_07.jpg",
+        "images/seasons/winter/winter_08.jpg",
+        "images/seasons/winter/winter_09.jpg"
+    ],
+
+    fruehling: [
+        "images/seasons/fruehling/fruehling_01.jpg",
+        "images/seasons/fruehling/fruehling_02.jpg",
+        "images/seasons/fruehling/fruehling_03.jpg",
+        "images/seasons/fruehling/fruehling_04.jpg",
+        "images/seasons/fruehling/fruehling_05.jpg",
+        "images/seasons/fruehling/fruehling_06.jpg",
+        "images/seasons/fruehling/fruehling_07.jpg",
+        "images/seasons/fruehling/fruehling_08.jpg"
+    ],
+
+    sommer: [
+        "images/seasons/sommer/sommer_01.jpg",
+        "images/seasons/sommer/sommer_02.jpg",
+        "images/seasons/sommer/sommer_03.jpg",
+        "images/seasons/sommer/sommer_04.jpg",
+        "images/seasons/sommer/sommer_05.jpg",
+        "images/seasons/sommer/sommer_06.jpg",
+        "images/seasons/sommer/sommer_07.jpg",
+        "images/seasons/sommer/sommer_08.jpg",
+        "images/seasons/sommer/sommer_09.jpg",
+        "images/seasons/sommer/sommer_10.jpg",
+        "images/seasons/sommer/sommer_11.jpg",
+        "images/seasons/sommer/sommer_12.jpg"
+    ],
+
+    herbst: [
+        "images/seasons/herbst/herbst_01.jpg",
+        "images/seasons/herbst/herbst_02.jpg",
+        "images/seasons/herbst/herbst_03.jpg",
+        "images/seasons/herbst/herbst_04.jpg",
+        "images/seasons/herbst/herbst_05.jpg",
+        "images/seasons/herbst/herbst_06.jpg",
+        "images/seasons/herbst/herbst_07.jpg",
+        "images/seasons/herbst/herbst_08.jpg",
+        "images/seasons/herbst/herbst_09.jpg"
+    ]
+};
+
+function aktuelleJahreszeit() {
+
+    const monat = new Date().getMonth() + 1;
+
+    if (monat === 12 || monat <= 2) {
+        return "winter";
+    }
+
+    if (monat >= 3 && monat <= 5) {
+        return "fruehling";
+    }
+
+    if (monat >= 6 && monat <= 8) {
+        return "sommer";
+    }
+
+    return "herbst";
+}
+
+let startBilder =
+    saisonBilder[aktuelleJahreszeit()];
+
+function setzeSaisonStartbilder() {
+
+    startBildIndex = 0;
+    mehrBildIndex = 0;
+
+    const bilder = startBilder;
+
+    const elemente = [
+        ["startObenAktuell", 0],
+        ["startUntenAktuell", 1],
+        ["startObenNeu", 2],
+        ["startUntenNeu", 3],
+        ["mehrObenAktuell", 0],
+        ["mehrUntenAktuell", 1],
+        ["mehrObenNeu", 2],
+        ["mehrUntenNeu", 3],
+        ["dorfladenObenAktuell", 0],
+        ["dorfladenUntenAktuell", 1],
+        ["dorfladenObenNeu", 2],
+        ["dorfladenUntenNeu", 3]
+    ];
+
+    elemente.forEach(function(eintrag) {
+
+        const element =
+            document.getElementById(eintrag[0]);
+
+        if (!element) {
+            return;
+        }
+
+        const bild =
+            bilder[eintrag[1] % bilder.length];
+
+        element.style.backgroundImage =
+            `url("${bild}")`;
+    });
+}
+
+
+let startBildIndex = 0;
+let startBildTimer = null;
+
+
+function aktualisiereBegruessung() {
+
+    const element =
+        document.getElementById(
+            "startBegruessung"
+        );
+
+    if (!element) {
+        return;
+    }
+
+    const stunde =
+        new Date().getHours();
+
+    let gruss =
+        "Guten Abend";
+
+    if (stunde < 11) {
+        gruss = "Guten Morgen";
+    } else if (stunde < 18) {
+        gruss = "Guten Tag";
+    }
+
+    element.textContent =
+        gruss +
+        " aus Hagen und Wildewiese";
+}
+
+function aktualisiereStartZeit() {
+
+    const jetzt = new Date();
+
+    document
+        .getElementById("startDatum")
+        .textContent =
+        jetzt.toLocaleDateString(
+            "de-DE",
+            {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }
+        );
+
+    document
+        .getElementById("startUhrzeit")
+        .textContent =
+        jetzt.toLocaleTimeString(
+            "de-DE",
+            {
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        ) + " Uhr";
+}
+
+function wechsleStartBilder() {
+
+    const obenAlt =
+        document.getElementById("startObenAktuell");
+
+    const obenNeu =
+        document.getElementById("startObenNeu");
+
+    const untenAlt =
+        document.getElementById("startUntenAktuell");
+
+    const untenNeu =
+        document.getElementById("startUntenNeu");
+
+    const neuerObenIndex =
+        (startBildIndex + 2) % startBilder.length;
+
+    const neuerUntenIndex =
+        (startBildIndex + 3) % startBilder.length;
+
+    obenNeu.style.backgroundImage =
+        `url("${startBilder[neuerObenIndex]}")`;
+
+    untenNeu.style.backgroundImage =
+        `url("${startBilder[neuerUntenIndex]}")`;
+
+    obenNeu.className =
+        "startBild naechstesRechts";
+
+    untenNeu.className =
+        "startBild naechstesLinks";
+
+    void obenNeu.offsetWidth;
+
+    obenAlt.className =
+        "startBild rausLinks";
+
+    untenAlt.className =
+        "startBild rausRechts";
+
+    obenNeu.className =
+        "startBild aktuell";
+
+    untenNeu.className =
+        "startBild aktuell";
+
+    setTimeout(function() {
+
+        obenAlt.style.backgroundImage =
+            obenNeu.style.backgroundImage;
+
+        untenAlt.style.backgroundImage =
+            untenNeu.style.backgroundImage;
+
+        obenAlt.className =
+            "startBild aktuell";
+
+        untenAlt.className =
+            "startBild aktuell";
+
+        obenNeu.className =
+            "startBild naechstesRechts";
+
+        untenNeu.className =
+            "startBild naechstesLinks";
+
+        startBildIndex =
+            (startBildIndex + 2) %
+            startBilder.length;
+
+    }, 1450);
+}
+
+
+
+/* ================================
+   LIVE-WETTER
+   ================================ */
+
+function wetterText(code) {
+
+    if (code === 0) return ["☀️", "Klar"];
+    if (code === 1) return ["🌤️", "Überwiegend klar"];
+    if (code === 2) return ["⛅", "Teilweise bewölkt"];
+    if (code === 3) return ["☁️", "Bewölkt"];
+    if (code === 45 || code === 48) return ["🌫️", "Nebel"];
+    if ([51,53,55,56,57].includes(code)) return ["🌦️", "Nieselregen"];
+    if ([61,63,65,66,67].includes(code)) return ["🌧️", "Regen"];
+    if ([71,73,75,77].includes(code)) return ["🌨️", "Schnee"];
+    if ([80,81,82].includes(code)) return ["🌦️", "Regenschauer"];
+    if ([85,86].includes(code)) return ["🌨️", "Schneeschauer"];
+    if ([95,96,99].includes(code)) return ["⛈️", "Gewitter"];
+
+    return ["🌡️", "Wetter"];
+}
+
+async function ladeWetter() {
+
+    const element =
+        document.getElementById("startWetter");
+
+    if (!element) return;
+
+    try {
+
+        const url =
+            "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=51.2499956" +
+            "&longitude=7.9742986" +
+            "&current=temperature_2m,weather_code" +
+            "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
+            "&forecast_days=3" +
+            "&timezone=Europe%2FBerlin";
+
+        const antwort =
+            await fetch(
+                url,
+                { cache: "no-store" }
+            );
+
+        if (!antwort.ok) {
+            throw new Error(
+                "Wetter konnte nicht geladen werden."
+            );
+        }
+
+        const daten =
+            await antwort.json();
+
+        if (
+            !daten.daily ||
+            !daten.daily.time ||
+            daten.daily.time.length < 3
+        ) {
+            throw new Error(
+                "Wettervorhersage unvollständig."
+            );
+        }
+
+        const tage = [];
+
+        for (let i = 0; i < 3; i++) {
+
+            const datum =
+                new Date(
+                    daten.daily.time[i] +
+                    "T12:00:00"
+                );
+
+            const tagName =
+                i === 0
+                    ? "Heute"
+                    : datum.toLocaleDateString(
+                        "de-DE",
+                        {
+                            weekday: "long"
+                        }
+                    );
+
+            const code =
+                i === 0
+                    ? daten.current.weather_code
+                    : daten.daily.weather_code[i];
+
+            const info =
+                wetterText(code);
+
+            const max =
+                Math.round(
+                    daten.daily
+                        .temperature_2m_max[i]
+                );
+
+            const min =
+                Math.round(
+                    daten.daily
+                        .temperature_2m_min[i]
+                );
+
+            const temperatur =
+                i === 0
+                    ? Math.round(
+                        daten.current
+                            .temperature_2m
+                    ) + " °C"
+                    : max + " °C";
+
+            tage.push(`
+                <div class="wetterTag">
+                    <div class="wetterTagName">
+                        ${tagName}
+                    </div>
+
+                    <div class="wetterSymbol">
+                        ${info[0]}
+                    </div>
+
+                    <div class="wetterTemperatur">
+                        ${temperatur}
+                    </div>
+
+                    <div class="wetterText">
+                        ${info[1]}
+                    </div>
+
+                    <div class="wetterMinMax">
+                        ${max}° / ${min}°
+                    </div>
+                </div>
+            `);
+        }
+
+        element.classList.remove(
+            "statusFehler"
+        );
+
+        element.innerHTML =
+            tage.join("");
+
+    } catch (fehler) {
+
+        element.classList.add(
+            "statusFehler"
+        );
+
+        element.innerHTML =
+            '<div class="wetterLaden">' +
+            '⚠ Wetter aktuell nicht verfügbar' +
+            '</div>';
+
+        console.error(
+            "Wetterfehler:",
+            fehler
+        );
+    }
+}
+
+async function ladeNeuesteNews() {
+
+    const titelElement =
+        document.getElementById("startNews");
+
+    const datumElement =
+        document.getElementById("startNewsDatum");
+
+    const bildElement =
+        document.getElementById("startNewsBild");
+
+    try {
+
+        const antwort =
+            await fetch(
+                "latest-news.json?ts=" +
+                Date.now(),
+                {
+                    cache: "no-store"
+                }
+            );
+
+        if (!antwort.ok) {
+            throw new Error(
+                "latest-news.json konnte nicht geladen werden."
+            );
+        }
+
+        const daten =
+            await antwort.json();
+
+        if (
+            daten.status !== "ok" ||
+            !daten.title
+        ) {
+            throw new Error(
+                "Keine aktuelle Meldung vorhanden."
+            );
+        }
+
+        titelElement.classList.remove("statusFehler");
+
+        titelElement.textContent =
+            daten.title;
+
+        if (daten.publishedDate) {
+
+            const datum =
+                new Date(
+                    daten.publishedDate
+                );
+
+            datumElement.textContent =
+                "Veröffentlicht am " +
+                datum.toLocaleDateString(
+                    "de-DE",
+                    {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    }
+                );
+
+        } else {
+
+            datumElement.textContent = "";
+
+        }
+
+        if (daten.image) {
+
+            bildElement.src =
+                daten.image;
+
+            bildElement.alt =
+                daten.title;
+
+            bildElement.style.display =
+                "block";
+
+        } else {
+
+            bildElement.style.display =
+                "none";
+
+        }
+
+    } catch (fehler) {
+
+        titelElement.classList.add("statusFehler");
+
+        titelElement.textContent =
+            "⚠ Zurzeit keine aktuelle Meldung verfügbar.";
+
+        datumElement.textContent = "";
+
+        bildElement.style.display =
+            "none";
+
+        console.error(
+            "News konnten nicht geladen werden:",
+            fehler
+        );
+    }
+}
+
+
+let mehrBildTimer = null;
+let mehrBildIndex = 0;
+
+function wechsleMehrBilder() {
+
+    const obenAlt = document.getElementById("mehrObenAktuell");
+    const obenNeu = document.getElementById("mehrObenNeu");
+    const untenAlt = document.getElementById("mehrUntenAktuell");
+    const untenNeu = document.getElementById("mehrUntenNeu");
+
+    const dorfladenObenAlt =
+        document.getElementById("dorfladenObenAktuell");
+
+    const dorfladenObenNeu =
+        document.getElementById("dorfladenObenNeu");
+
+    const dorfladenUntenAlt =
+        document.getElementById("dorfladenUntenAktuell");
+
+    const dorfladenUntenNeu =
+        document.getElementById("dorfladenUntenNeu");
+
+    if (!obenAlt || !obenNeu || !untenAlt || !untenNeu) {
+        return;
+    }
+
+    const neuerObenIndex =
+        (mehrBildIndex + 2) % startBilder.length;
+
+    const neuerUntenIndex =
+        (mehrBildIndex + 3) % startBilder.length;
+
+    obenNeu.style.backgroundImage =
+        `url("${startBilder[neuerObenIndex]}")`;
+
+    untenNeu.style.backgroundImage =
+        `url("${startBilder[neuerUntenIndex]}")`;
+
+    if (dorfladenObenNeu && dorfladenUntenNeu) {
+
+        dorfladenObenNeu.style.backgroundImage =
+            `url("${startBilder[neuerObenIndex]}")`;
+
+        dorfladenUntenNeu.style.backgroundImage =
+            `url("${startBilder[neuerUntenIndex]}")`;
+    }
+
+    obenNeu.className = "mehrBild naechstesRechts";
+    untenNeu.className = "mehrBild naechstesLinks";
+
+    if (dorfladenObenNeu && dorfladenUntenNeu) {
+        dorfladenObenNeu.className =
+            "dorfladenBild naechstesRechts";
+
+        dorfladenUntenNeu.className =
+            "dorfladenBild naechstesLinks";
+    }
+
+    void obenNeu.offsetWidth;
+
+    obenAlt.className = "mehrBild rausLinks";
+    untenAlt.className = "mehrBild rausRechts";
+
+    if (dorfladenObenAlt && dorfladenUntenAlt) {
+        dorfladenObenAlt.className =
+            "dorfladenBild rausLinks";
+
+        dorfladenUntenAlt.className =
+            "dorfladenBild rausRechts";
+    }
+
+    obenNeu.className = "mehrBild aktuell";
+    untenNeu.className = "mehrBild aktuell";
+
+    if (dorfladenObenNeu && dorfladenUntenNeu) {
+        dorfladenObenNeu.className =
+            "dorfladenBild aktuell";
+
+        dorfladenUntenNeu.className =
+            "dorfladenBild aktuell";
+    }
+
+    setTimeout(function() {
+
+        obenAlt.style.backgroundImage =
+            obenNeu.style.backgroundImage;
+
+        untenAlt.style.backgroundImage =
+            untenNeu.style.backgroundImage;
+
+        obenAlt.className = "mehrBild aktuell";
+        untenAlt.className = "mehrBild aktuell";
+
+        obenNeu.className = "mehrBild naechstesRechts";
+        untenNeu.className = "mehrBild naechstesLinks";
+
+        if (
+            dorfladenObenAlt &&
+            dorfladenObenNeu &&
+            dorfladenUntenAlt &&
+            dorfladenUntenNeu
+        ) {
+
+            dorfladenObenAlt.style.backgroundImage =
+                dorfladenObenNeu.style.backgroundImage;
+
+            dorfladenUntenAlt.style.backgroundImage =
+                dorfladenUntenNeu.style.backgroundImage;
+
+            dorfladenObenAlt.className =
+                "dorfladenBild aktuell";
+
+            dorfladenUntenAlt.className =
+                "dorfladenBild aktuell";
+
+            dorfladenObenNeu.className =
+                "dorfladenBild naechstesRechts";
+
+            dorfladenUntenNeu.className =
+                "dorfladenBild naechstesLinks";
+        }
+
+        mehrBildIndex =
+            (mehrBildIndex + 2) % startBilder.length;
+
+    }, 1450);
+}
+
+function starteMehrBilder() {
+
+    if (!mehrBildTimer) {
+        mehrBildTimer =
+            setInterval(
+                wechsleMehrBilder,
+                20000
+            );
+    }
+}
+
+function starteStartseite() {
+
+    setzeSaisonStartbilder();
+    aktualisiereStartZeit();
+    aktualisiereBegruessung();
+    ladeNeuesteNews();
+    ladeWetter();
+    ladeRuhemodusTermine();
+    starteRuhemodusTimer();
+
+    if (!startBildTimer) {
+
+        startBildTimer =
+            setInterval(
+                wechsleStartBilder,
+                20000
+            );
+    }
+}
+
+setInterval(
+    aktualisiereStartZeit,
+    1000
+);
+
+setInterval(
+    aktualisiereBegruessung,
+    60 * 1000
+);
+
+setInterval(
+    ladeNeuesteNews,
+    60 * 60 * 1000
+);
+
+setInterval(
+    ladeWetter,
+    15 * 60 * 1000
+);
+
+setInterval(
+    ladeRuhemodusTermine,
+    60 * 60 * 1000
+);
+
+
+
+/* ================================
+   VERBINDUNGSSTATUS v0.13.2
+   ================================ */
+
+function aktualisiereVerbindungsstatus() {
+
+    const hinweis =
+        document.getElementById(
+            "verbindungsHinweis"
+        );
+
+    if (!hinweis) {
+        return;
+    }
+
+    hinweis.style.display =
+        navigator.onLine
+            ? "none"
+            : "block";
+}
+
+window.addEventListener(
+    "online",
+    aktualisiereVerbindungsstatus
+);
+
+window.addEventListener(
+    "offline",
+    aktualisiereVerbindungsstatus
+);
+
+aktualisiereVerbindungsstatus();
+
+
+/* ================================
+   DORFMODUS / TAGES-RUHEMODUS v0.13.2
+   ================================ */
+
+const RUHEMODUS_INAKTIV_MS =
+    60 * 1000;
+
+const RUHEMODUS_SLIDE_MS =
+    30 * 1000;
+
+let ruhemodusTimer = null;
+let ruhemodusSlideTimer = null;
+let ruhemodusAktiv = false;
+let ruhemodusSchritt = 0;
+let ruhemodusBildIndex = 0;
+let ruhemodusEventIndex = 0;
+let ruhemodusEvents = [];
+
+function istTagesbetrieb() {
+
+    const stunde =
+        new Date().getHours();
+
+    return (
+        stunde >= 8 &&
+        stunde < 21
+    );
+}
+
+function istStartseiteSichtbar() {
+
+    const start =
+        document.getElementById(
+            "startSeite"
+        );
+
+    if (!start) {
+        return false;
+    }
+
+    return (
+        window.getComputedStyle(start)
+            .display !== "none"
+    );
+}
+
+async function ladeRuhemodusTermine() {
+
+    try {
+
+        const antwort =
+            await fetch(
+                "next-events.json?ts=" +
+                Date.now(),
+                {
+                    cache: "no-store"
+                }
+            );
+
+        if (!antwort.ok) {
+            throw new Error(
+                "next-events.json konnte nicht geladen werden."
+            );
+        }
+
+        const daten =
+            await antwort.json();
+
+        if (
+            daten.status === "ok" &&
+            Array.isArray(daten.events)
+        ) {
+
+            /*
+               Entsorgungs-Erinnerungen sind nützlich
+               auf der Termine-Seite, sollen aber nicht
+               den Dorf-Slider dominieren.
+            */
+            const ausschluss =
+                /^(Gelber Sack|Graue Tonne|Grüne Tonne|Biotonne|Papiertonne|Restmüll|Müllabfuhr)$/i;
+
+            const jetzt =
+                new Date();
+
+            ruhemodusEvents =
+                daten.events
+                    .filter(
+                        function(event) {
+
+                            if (
+                                !event ||
+                                !event.title
+                            ) {
+                                return false;
+                            }
+
+                            if (
+                                ausschluss.test(
+                                    event.title.trim()
+                                )
+                            ) {
+                                return false;
+                            }
+
+                            const ende =
+                                event.dateEnd
+                                    ? new Date(event.dateEnd)
+                                    : null;
+
+                            const start =
+                                event.dateStart
+                                    ? new Date(event.dateStart)
+                                    : null;
+
+                            const relevantBis =
+                                (
+                                    ende &&
+                                    !Number.isNaN(
+                                        ende.getTime()
+                                    )
+                                )
+                                    ? ende
+                                    : start;
+
+                            if (
+                                !relevantBis ||
+                                Number.isNaN(
+                                    relevantBis.getTime()
+                                )
+                            ) {
+                                return false;
+                            }
+
+                            return (
+                                relevantBis >= jetzt
+                            );
+                        }
+                    )
+                    .slice(0, 5);
+        }
+
+    } catch (fehler) {
+
+        /*
+           Bei einem Ladefehler keine alten
+           Termine aus einer früheren Sitzung
+           weiter anzeigen.
+        */
+        ruhemodusEvents = [];
+
+        console.error(
+            "Ruhemodus-Termine konnten nicht geladen werden:",
+            fehler
+        );
+    }
+}
+
+function formatiereRuheTerminDatum(event) {
+
+    if (
+        !event ||
+        !event.dateStart
+    ) {
+        return "";
+    }
+
+    const datum =
+        new Date(
+            event.dateStart
+        );
+
+    const tag =
+        datum.toLocaleDateString(
+            "de-DE",
+            {
+                timeZone: "Europe/Berlin",
+                weekday: "long",
+                day: "2-digit",
+                month: "long"
+            }
+        );
+
+    if (event.allDay) {
+        return tag;
+    }
+
+    const zeit =
+        datum.toLocaleTimeString(
+            "de-DE",
+            {
+                timeZone: "Europe/Berlin",
+                hour: "2-digit",
+                minute: "2-digit"
+            }
+        );
+
+    return (
+        tag +
+        " · " +
+        zeit +
+        " Uhr"
+    );
+}
+
+function setzeRuhemodusBild() {
+
+    startBilder =
+        saisonBilder[
+            aktuelleJahreszeit()
+        ];
+
+    if (
+        !startBilder ||
+        !startBilder.length
+    ) {
+        return;
+    }
+
+    const bild =
+        startBilder[
+            ruhemodusBildIndex %
+            startBilder.length
+        ];
+
+    const element =
+        document.getElementById(
+            "ruheBild"
+        );
+
+    if (!element) {
+        return;
+    }
+
+    element.style.opacity = "0";
+
+    setTimeout(
+        function() {
+
+            element.style.backgroundImage =
+                `url("${bild}")`;
+
+            element.style.opacity = "1";
+
+        },
+        280
+    );
+
+    ruhemodusBildIndex =
+        (
+            ruhemodusBildIndex + 1
+        ) %
+        startBilder.length;
+}
+
+function zeigeRuhemodusBildSlide() {
+
+    const termin =
+        document.getElementById(
+            "ruheTermin"
+        );
+
+    if (termin) {
+        termin.classList.remove(
+            "sichtbar"
+        );
+    }
+
+    setzeRuhemodusBild();
+}
+
+function zeigeRuhemodusTerminSlide() {
+
+    if (!ruhemodusEvents.length) {
+
+        zeigeRuhemodusBildSlide();
+        return;
+    }
+
+    const event =
+        ruhemodusEvents[
+            ruhemodusEventIndex %
+            ruhemodusEvents.length
+        ];
+
+    ruhemodusEventIndex =
+        (
+            ruhemodusEventIndex + 1
+        ) %
+        ruhemodusEvents.length;
+
+    setzeRuhemodusBild();
+
+    const termin =
+        document.getElementById(
+            "ruheTermin"
+        );
+
+    const datum =
+        document.getElementById(
+            "ruheTerminDatum"
+        );
+
+    const titel =
+        document.getElementById(
+            "ruheTerminTitel"
+        );
+
+    const untertitel =
+        document.getElementById(
+            "ruheTerminUntertitel"
+        );
+
+    const ort =
+        document.getElementById(
+            "ruheTerminOrt"
+        );
+
+    if (
+        !termin ||
+        !datum ||
+        !titel ||
+        !untertitel ||
+        !ort
+    ) {
+        return;
+    }
+
+    datum.textContent =
+        formatiereRuheTerminDatum(
+            event
+        );
+
+    titel.textContent =
+        event.title || "";
+
+    untertitel.textContent =
+        event.subtitle || "";
+
+    untertitel.style.display =
+        event.subtitle
+            ? "block"
+            : "none";
+
+    ort.textContent =
+        event.location
+            ? "📍 " + event.location
+            : "";
+
+    ort.style.display =
+        event.location
+            ? "block"
+            : "none";
+
+    termin.classList.add(
+        "sichtbar"
+    );
+}
+
+function zeigeNaechstenRuhemodusSlide() {
+
+    /*
+       Reihenfolge:
+       Dorfbild → Dorfbild → Termin
+       und dann wieder von vorn.
+    */
+    const istTermin =
+        (
+            ruhemodusSchritt %
+            3
+        ) === 2;
+
+    if (
+        istTermin &&
+        ruhemodusEvents.length
+    ) {
+
+        zeigeRuhemodusTerminSlide();
+
+    } else {
+
+        zeigeRuhemodusBildSlide();
+    }
+
+    ruhemodusSchritt++;
+}
+
+async function aktiviereRuhemodus() {
+
+    if (
+        !istTagesbetrieb() ||
+        !istStartseiteSichtbar() ||
+        ruhemodusAktiv
+    ) {
+        return;
+    }
+
+    /*
+       Direkt vor jedem Start des Ruhemodus
+       die aktuellen Termine frisch laden.
+    */
+    await ladeRuhemodusTermine();
+
+    const overlay =
+        document.getElementById(
+            "ruhemodus"
+        );
+
+    if (!overlay) {
+        return;
+    }
+
+    ruhemodusAktiv = true;
+    ruhemodusSchritt = 0;
+
+    overlay.classList.add(
+        "aktiv"
+    );
+
+    overlay.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    zeigeNaechstenRuhemodusSlide();
+
+    clearInterval(
+        ruhemodusSlideTimer
+    );
+
+    ruhemodusSlideTimer =
+        setInterval(
+            zeigeNaechstenRuhemodusSlide,
+            RUHEMODUS_SLIDE_MS
+        );
+}
+
+function beendeRuhemodus() {
+
+    const overlay =
+        document.getElementById(
+            "ruhemodus"
+        );
+
+    ruhemodusAktiv = false;
+
+    clearInterval(
+        ruhemodusSlideTimer
+    );
+
+    ruhemodusSlideTimer = null;
+
+    if (overlay) {
+
+        overlay.classList.remove(
+            "aktiv"
+        );
+
+        overlay.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+    }
+
+    starteRuhemodusTimer();
+}
+
+function starteRuhemodusTimer() {
+
+    clearTimeout(
+        ruhemodusTimer
+    );
+
+    if (
+        !istTagesbetrieb() ||
+        ruhemodusAktiv
+    ) {
+        return;
+    }
+
+    ruhemodusTimer =
+        setTimeout(
+            function() {
+
+                if (
+                    istStartseiteSichtbar()
+                ) {
+                    aktiviereRuhemodus();
+                }
+
+            },
+            RUHEMODUS_INAKTIV_MS
+        );
+}
+
+function registriereRuhemodusAktivitaet() {
+
+    if (ruhemodusAktiv) {
+
+        beendeRuhemodus();
+        return;
+    }
+
+    starteRuhemodusTimer();
+}
+
+document.addEventListener(
+    "pointerdown",
+    registriereRuhemodusAktivitaet,
+    {
+        passive: true
+    }
+);
+
+document.addEventListener(
+    "keydown",
+    registriereRuhemodusAktivitaet
+);
+
+setInterval(
+    function() {
+
+        /*
+           Nachts übernimmt destination.one
+           den echten Hardware-Ruhemodus.
+           Unsere Weboberfläche startet
+           deshalb keinen eigenen Slider.
+        */
+        if (
+            !istTagesbetrieb() &&
+            ruhemodusAktiv
+        ) {
+            beendeRuhemodus();
+        }
+
+    },
+    60 * 1000
+);
+
+/* ================================
+   NAVIGATION ZURÜCKSETZEN
+   ================================ */
+
+function navigationZuruecksetzen() {
+
+    document
+        .querySelectorAll(".navButton")
+        .forEach(
+            function(button) {
+
+                button
+                    .classList
+                    .remove("aktiv");
+
+            }
+        );
+
+}
+
+
+/* ================================
+   NAVIGATION AKTIVIEREN
+   ================================ */
+
+function aktiviereNavigation(id) {
+
+    navigationZuruecksetzen();
+
+    document
+        .getElementById(id)
+        .classList
+        .add("aktiv");
+
+}
+
+
+/* ================================
+   WEBSEITE ANZEIGEN
+   ================================ */
+
+function zeigeIframe(url, modus) {
+
+
+    document
+        .getElementById("startSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("mehrSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("kartenSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("dorfladenSeite")
+        .style.display =
+        "none";
+
+
+    const iframe =
+        document
+        .getElementById("anzeige");
+
+    iframe.classList.remove(
+        "iframeChronik"
+    );
+
+    if (modus === "chronik") {
+        iframe.classList.add(
+            "iframeChronik"
+        );
+    }
+
+    iframe.style.display =
+        "block";
+
+    const status =
+        document.getElementById("iframeStatus");
+
+    if (status) {
+        status.textContent =
+            "Inhalt wird geladen …";
+        status.style.display =
+            "flex";
+    }
+
+    iframe.onload = function() {
+
+        if (status) {
+            status.style.display =
+                "none";
+        }
+    };
+
+    iframe.src =
+        url;
+
+    setTimeout(function() {
+
+        if (
+            status &&
+            status.style.display !== "none"
+        ) {
+            status.textContent =
+                "Der Inhalt benötigt länger als erwartet. " +
+                "Bitte Internetverbindung prüfen oder erneut versuchen.";
+        }
+
+    }, 12000);
+
+}
+
+
+/* ================================
+   START
+   ================================ */
+
+function zeigeStart() {
+
+    document
+        .getElementById("anzeige")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("mehrSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("kartenSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("dorfladenSeite")
+        .style.display =
+        "none";
+
+    document
+        .getElementById("startSeite")
+        .style.display =
+        "block";
+
+    aktiviereNavigation(
+        "nav-start"
+    );
+
+    starteStartseite();
+
+}
+
+
+/* ================================
+   NEWS
+   ================================ */
+
+function zeigeNews() {
+
+    zeigeIframe(
+        urls.news
+    );
+
+    aktiviereNavigation(
+        "nav-news"
+    );
+
+}
+
+
+/* ================================
+   TERMINE
+   ================================ */
+
+function zeigeTermine() {
+
+    zeigeIframe(
+        urls.termine
+    );
+
+    aktiviereNavigation(
+        "nav-termine"
+    );
+
+}
+
+
+/* ================================
+   MEHR
+   ================================ */
+
+function zeigeMehr() {
+
+    startBilder =
+        saisonBilder[aktuelleJahreszeit()];
+
+    setzeSaisonStartbilder();
+    starteMehrBilder();
+
+    document
+        .getElementById("anzeige")
+        .style.display = "none";
+
+    document
+        .getElementById("startSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("kartenSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("dorfladenSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("mehrSeite")
+        .style.display = "block";
+
+    aktiviereNavigation(
+        "nav-mehr"
+    );
+
+}
+
+
+
+
+/* ================================
+   VEREINE
+   ================================ */
+
+function zeigeDorfladen() {
+
+    startBilder =
+        saisonBilder[aktuelleJahreszeit()];
+
+    setzeSaisonStartbilder();
+    starteMehrBilder();
+
+    document
+        .getElementById("anzeige")
+        .style.display = "none";
+
+    document
+        .getElementById("startSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("mehrSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("kartenSeite")
+        .style.display = "none";
+
+    document
+        .getElementById("dorfladenSeite")
+        .style.display = "block";
+
+    zeigeDorfladenMenue();
+
+    aktiviereNavigation(
+        "nav-mehr"
+    );
+
+}
+
+
+
+function zeigeDorfladenMenue() {
+
+    document
+        .getElementById("dorfladenMenue")
+        .style.display = "block";
+
+    document
+        .getElementById("dorfladenInhalt")
+        .style.display = "none";
+
+    document
+        .getElementById("dorfladenIframe")
+        .src = "about:blank";
+}
+
+
+
+function zeigeDorfladenInhalt(bereich) {
+
+    const menue =
+        document.getElementById("dorfladenMenue");
+
+    const inhalt =
+        document.getElementById("dorfladenInhalt");
+
+    const text =
+        document.getElementById("dorfladenText");
+
+    const iframe =
+        document.getElementById("dorfladenIframe");
+
+    menue.style.display = "none";
+    inhalt.style.display = "block";
+
+    text.style.display = "block";
+    iframe.style.display = "none";
+    iframe.src = "about:blank";
+
+    if (bereich === "sortiment") {
+
+        text.innerHTML = `
+            <h2>Sortiment</h2>
+
+            <img
+                src="images/dorfladen_front.png"
+                alt="Dorfladen Hagen mit Warenauslage"
+                style="width:100%; border-radius:16px; margin:8px 0 20px 0;"
+            >
+
+            <p>
+                Im Dorfladen gibt es ein vielseitiges Sortiment für den täglichen Bedarf.
+                Dazu gehören unter anderem regionale Produkte, Bio-Produkte sowie Blumen
+                und weitere saisonale Artikel.
+            </p>
+
+            <img
+                src="images/dorfladen_sortiment.png"
+                alt="Produkte im Dorfladen"
+                style="width:100%; border-radius:16px; margin:14px 0 20px 0;"
+            >
+        `;
+
+        return;
+    }
+
+    if (bereich === "steckbrief") {
+
+        text.innerHTML = `
+            <h2>Unser Dorfladen Hagen</h2>
+
+            <img
+                src="images/dorfladen_aussen.png"
+                alt="Dorfladen Hagen"
+                style="width:100%; border-radius:16px; margin:8px 0 20px 0;"
+            >
+
+            <p>
+                Der Dorfladen wurde im Herbst 2019 gegründet,
+                nachdem das letzte Lebensmittelgeschäft im Ort
+                geschlossen hatte.
+            </p>
+
+            <p>
+                Rund 250 Gesellschafterinnen und Gesellschafter
+                tragen den Dorfladen mit.
+            </p>
+
+            <h3>Eine gute Nahversorgung</h3>
+
+            <p>
+                Ziel ist eine gute und bezahlbare Versorgung im Ort.
+                Zum Sortiment gehören zunehmend regionale Produkte,
+                zum Beispiel Kartoffeln, Eier, Käse, Wurstwaren
+                und Fisch aus der näheren Umgebung.
+            </p>
+
+            <h3>Sozialer Dorfmittelpunkt</h3>
+
+            <p>
+                Der Dorfladen soll nicht nur Einkaufsort,
+                sondern auch Treffpunkt für die Dorfgemeinschaft sein.
+                Freundlichkeit, Hilfsbereitschaft und Service
+                stehen dabei im Mittelpunkt.
+            </p>
+        `;
+
+        return;
+    }
+
+    if (bereich === "geschenkkoerbe") {
+
+        text.innerHTML = `
+            <h2>Geschenkkörbe / Weihnachtspakete</h2>
+
+            <img
+                src="images/geschenk_1.png"
+                alt="Weihnachtliche Geschenkidee des Dorfladens"
+                style="width:100%; border-radius:16px; margin:8px 0 16px 0;"
+            >
+
+            <img
+                src="images/geschenk_2.png"
+                alt="Ihr Geschenk vom Dorfladen"
+                style="width:100%; border-radius:16px; margin:0 0 16px 0;"
+            >
+
+            <img
+                src="images/geschenk_3.png"
+                alt="Information zur Spendenaktion"
+                style="width:100%; border-radius:16px; margin:0 0 20px 0;"
+            >
+
+            <p>
+                Der Dorfladen bietet Weihnachtspakete mit
+                überwiegend regionalen Lebensmitteln an.
+            </p>
+
+            <h3>Paket 1 – 60,00 €</h3>
+            <p>
+                Lebensmittel und Spezialitäten,
+                einschließlich eines kleinen alkoholischen Artikels.
+            </p>
+
+            <h3>Paket 2 – 45,00 €</h3>
+            <p>
+                Eine ähnliche Zusammenstellung,
+                jedoch ohne Alkohol.
+            </p>
+
+            <p>
+                In jedem Paket ist außerdem eine
+                10-Euro-Spende an die Tafel Arnsberg-Sundern enthalten.
+            </p>
+
+            <p>
+                Bestellung beim Verkaufsteam:<br>
+                Telefon / WhatsApp: +49 160 1648435<br>
+                E-Mail: info@dorfladen-hagen.de
+            </p>
+        `;
+
+        return;
+    }
+}
+
+
+
+function zeigeVereine() {
+
+    zeigeIframe(
+        urls.vereine
+    );
+
+    aktiviereNavigation(
+        "nav-mehr"
+    );
+
+}
+
+
+/* ================================
+   DORFCHRONIK
+   ================================ */
+
+function zeigeChronik() {
+
+    zeigeIframe(
+        urls.chronik,
+        "chronik"
+    );
+
+    aktiviereNavigation(
+        "nav-mehr"
+    );
+
+}
+
+
+/* ================================
+   STAMMTISCHE
+   ================================ */
+
+function zeigeStammtische() {
+
+    zeigeIframe(
+        urls.stammtische
+    );
+
+    aktiviereNavigation(
+        "nav-mehr"
+    );
+
+}
+
+
+
+
+/* ================================
+   KARTE
+   ================================ */
+const kartenPunkte = [
+    {
+        "title": "Splitkasten",
+        "subtitle": "Bei Glatteis für Trucker von Vorteil.",
+        "lat": 51.25363028,
+        "lon": 7.969908154,
+        "color": "lightgreen"
+    },
+    {
+        "title": "Alter Steinbruch",
+        "subtitle": "Paraglide-Flughafen.",
+        "lat": 51.23941222,
+        "lon": 7.95713799,
+        "color": "yellow"
+    },
+    {
+        "title": "Am Stein",
+        "subtitle": "Steilste Straße der Welt in Hagen.",
+        "lat": 51.25624507,
+        "lon": 7.969874699,
+        "color": "blue"
+    },
+    {
+        "title": "Blitzer",
+        "subtitle": "An oder Aus? Oder Risiko?",
+        "lat": 51.25746138,
+        "lon": 7.967402071,
+        "color": "mediumred"
+    },
+    {
+        "title": "Vogelstange",
+        "subtitle": "Ort der Entscheidung",
+        "lat": 51.25751252,
+        "lon": 7.968331858,
+        "color": "lightgreen"
+    },
+    {
+        "title": "Kreisverkehr",
+        "subtitle": "Gut, dass die Ampel weg ist.",
+        "lat": 51.26039159,
+        "lon": 7.957528435,
+        "color": "lightyellow"
+    },
+    {
+        "title": "Schröder Wildewiese Forstbetrieb",
+        "subtitle": "Nummernschild \"HSK-SW-XXX\"",
+        "lat": 51.23905322,
+        "lon": 7.996547261,
+        "color": "lightblue"
+    },
+    {
+        "title": "Holzunikate",
+        "subtitle": "Der Schreiner mit dem Fisch.",
+        "lat": 51.23872846,
+        "lon": 7.995948235,
+        "color": "lightblue"
+    },
+    {
+        "title": "Steinbruch",
+        "subtitle": "Namensgeber für die Kurve",
+        "lat": 51.27077484,
+        "lon": 7.950329356,
+        "color": "lightblue"
+    },
+    {
+        "title": "Betonwerk Huxol",
+        "subtitle": "Marmorstein + Eisen bricht, Beton nicht.",
+        "lat": 51.26065522,
+        "lon": 7.951819665,
+        "color": "lightblue"
+    },
+    {
+        "title": "Sägewerk Schäfer",
+        "subtitle": "Zäune,Paletten,Hochsitze:Alles aus Holz",
+        "lat": 51.26118249,
+        "lon": 7.95256823,
+        "color": "lightblue"
+    },
+    {
+        "title": "Menshen Kunststofftechnik",
+        "subtitle": "Kunststoffkonstrukte für Alles",
+        "lat": 51.26199966,
+        "lon": 7.952497825,
+        "color": "lightblue"
+    },
+    {
+        "title": "Sorpetaler Fensterbau",
+        "subtitle": "Größter Fensterbauer im Ort",
+        "lat": 51.26287553,
+        "lon": 7.953124154,
+        "color": "lightblue"
+    },
+    {
+        "title": "Wildschweinkurve",
+        "subtitle": "Letztes Wildschwein vor Rönkhausen.",
+        "lat": 51.23814986,
+        "lon": 7.946055677,
+        "color": "lightblue"
+    },
+    {
+        "title": "Windrad aufm Lenscheid",
+        "subtitle": "Größte Windenergieanlage Südsunderns.",
+        "lat": 51.24402816,
+        "lon": 7.975882338,
+        "color": "darkgreen"
+    },
+    {
+        "title": "Schranke",
+        "subtitle": "Auf oder zu?",
+        "lat": 51.23840065,
+        "lon": 8.007757138,
+        "color": "darkred"
+    },
+    {
+        "title": "Schwarze Piste",
+        "subtitle": "Für die ganz ganz Mutigen",
+        "lat": 51.23964213,
+        "lon": 8.002778166,
+        "color": "white"
+    },
+    {
+        "title": "Baggeröer´s Skigeschäft",
+        "subtitle": "Ski, Snowboards, Wachs, Schlitten, ....",
+        "lat": 51.23900442,
+        "lon": 7.998458544,
+        "color": "yellow"
+    },
+    {
+        "title": "Autobahn",
+        "subtitle": "Landschaftlich wertvolle Relaxpiste.",
+        "lat": 51.2436111,
+        "lon": 8.002720642,
+        "color": "white"
+    },
+    {
+        "title": "Schlittenlift",
+        "subtitle": "Förderband für Lauffaule.",
+        "lat": 51.23973303,
+        "lon": 7.994825467,
+        "color": "white"
+    },
+    {
+        "title": "Skischullift",
+        "subtitle": "Hier gibt´s n Lolli, wenn´s nicht klappt.",
+        "lat": 51.23866956,
+        "lon": 7.998204275,
+        "color": "white"
+    },
+    {
+        "title": "Gnurrenlift",
+        "subtitle": "Wenn er auf ist, ist was los!",
+        "lat": 51.24068246,
+        "lon": 8.000672698,
+        "color": "white"
+    },
+    {
+        "title": "Schomberglift",
+        "subtitle": "Der Lange!",
+        "lat": 51.24207362,
+        "lon": 7.996522198,
+        "color": "white"
+    },
+    {
+        "title": "Sorpelift",
+        "subtitle": "Kurz und knackig, beleuchtet: Top!",
+        "lat": 51.24053112,
+        "lon": 7.998335177,
+        "color": "white"
+    },
+    {
+        "title": "Hagener Kreuz",
+        "subtitle": "Letzte vor Allendorf,dann geht´s bergab.",
+        "lat": 51.2589517,
+        "lon": 7.936906199,
+        "color": "lightblue"
+    },
+    {
+        "title": "Herrentisch",
+        "subtitle": "Gebaut zum 700-Jährigen Jubiläum der Freiheit.",
+        "lat": 51.25901177,
+        "lon": 7.937407385,
+        "color": "mediumgreen"
+    },
+    {
+        "title": "Allendorfer Brünneken",
+        "subtitle": "Einmal im Jahr feiern Allendorf und Hagen hier gemeinsam eine   Freiluftmesse.",
+        "lat": 51.26876818,
+        "lon": 7.942189994,
+        "color": "olive"
+    },
+    {
+        "title": "Hagener Brünneken",
+        "subtitle": "Hier läuft ein heilsames Rinnsal durch ein Kapellchen.",
+        "lat": 51.26679697,
+        "lon": 7.946905992,
+        "color": "lightgreen"
+    },
+    {
+        "title": "Altglascontainer",
+        "subtitle": "Immer schön trennen!",
+        "lat": 51.26241905,
+        "lon": 7.953989598,
+        "color": "lightyellow"
+    },
+    {
+        "title": "Altglascontainer",
+        "subtitle": "Nicht nach 18 Uhr, Ihr Strolche!",
+        "lat": 51.25778353,
+        "lon": 7.967039302,
+        "color": "lightyellow"
+    },
+    {
+        "title": "Nehlingshof",
+        "subtitle": "Ein Ferienvergnügen für die ganze Familie",
+        "lat": 51.25677817,
+        "lon": 7.953894168,
+        "color": "lightgreen"
+    },
+    {
+        "title": "Pension Hoppe",
+        "subtitle": "Urlaub mitten in der Natur",
+        "lat": 51.24841195,
+        "lon": 7.979944466,
+        "color": "green"
+    },
+    {
+        "title": "Hebammenpraxis",
+        "subtitle": "Kleiner Schatz",
+        "lat": 51.26031793,
+        "lon": 7.961936067,
+        "color": "blue"
+    },
+    {
+        "title": "Steinbergs Wildewiese",
+        "subtitle": "Ob Alm, Restaurant, Hotel: Topadresse im Sauerland!",
+        "lat": 51.23909929,
+        "lon": 7.997358504,
+        "color": "darkorange"
+    },
+    {
+        "title": "Friedhof",
+        "subtitle": "",
+        "lat": 51.25974539,
+        "lon": 7.959024185,
+        "color": "darkgrey"
+    },
+    {
+        "title": "Butze",
+        "subtitle": "Versammlungsort der Dorfjugend",
+        "lat": 51.25971492,
+        "lon": 7.961344813,
+        "color": "mediumred"
+    },
+    {
+        "title": "Landhotel Pingel",
+        "subtitle": "Ein schönes Restaurant zu einkehren!",
+        "lat": 51.25921635,
+        "lon": 7.965034564,
+        "color": "blue"
+    },
+    {
+        "title": "Grillhütte",
+        "subtitle": "Hier kann man schön am Feuer feiern.",
+        "lat": 51.26167038,
+        "lon": 7.95410652,
+        "color": "darkgrey"
+    },
+    {
+        "title": "Schmalors Bauernhof",
+        "subtitle": "Frisches Jungbullen- und Schweinefleisch!",
+        "lat": 51.25703952,
+        "lon": 7.941888133,
+        "color": "blue"
+    },
+    {
+        "title": "Dorfladen Hagen",
+        "subtitle": "Lebensmittel: Regional, nachhaltig, lecker!",
+        "lat": 51.26085294,
+        "lon": 7.959947393,
+        "color": "yellow"
+    },
+    {
+        "title": "Aussichtsturm Wildewiese",
+        "subtitle": "Hier kann man sehr weit kucken.",
+        "lat": 51.23811204,
+        "lon": 8.004201551,
+        "color": "blue"
+    },
+    {
+        "title": "Feuerwehr",
+        "subtitle": "Setzt sich in allen Notlagen für uns ein",
+        "lat": 51.26074542,
+        "lon": 7.956857885,
+        "color": "red"
+    },
+    {
+        "title": "Förderverein Hagen-Wildewiese",
+        "subtitle": "Fördert.",
+        "lat": 51.26262001,
+        "lon": 7.955714161,
+        "color": "red"
+    },
+    {
+        "title": "Kindergarten",
+        "subtitle": "Ein schöner Platz, um die Vorschulzeit zu verbringen.",
+        "lat": 51.26056598,
+        "lon": 7.959064791,
+        "color": "orange"
+    },
+    {
+        "title": "Kirche",
+        "subtitle": "St. Nikolaus ist Schutzpatron",
+        "lat": 51.26013555,
+        "lon": 7.959532158,
+        "color": "white"
+    },
+    {
+        "title": "Lenscheid",
+        "subtitle": "Reimt sich auf \"Menschheit\"",
+        "lat": 51.24217155,
+        "lon": 7.972596514,
+        "color": "green"
+    },
+    {
+        "title": "MegaSportsCenter",
+        "subtitle": "Badminton, Boldern, Beachen: Alles geht!",
+        "lat": 51.26231449,
+        "lon": 7.954705228,
+        "color": "green"
+    },
+    {
+        "title": "Musikhaus",
+        "subtitle": "Hier probt der Musikverein.",
+        "lat": 51.26088654,
+        "lon": 7.956983244,
+        "color": "purple"
+    },
+    {
+        "title": "Brückenplatz",
+        "subtitle": "Der analoge Dorfmittelpunkt.",
+        "lat": 51.26066774,
+        "lon": 7.959477706,
+        "color": "white"
+    },
+    {
+        "title": "Osterfeuer",
+        "subtitle": "Zwei Tage nach Karfreitag ist hier richtig was los.",
+        "lat": 51.25855836,
+        "lon": 7.958339959,
+        "color": "blue"
+    },
+    {
+        "title": "Pfarrheim",
+        "subtitle": "Die \"Alte Schule\"",
+        "lat": 51.26038134,
+        "lon": 7.959217462,
+        "color": "blue"
+    },
+    {
+        "title": "Rentnerbänke",
+        "subtitle": "Auch U70-Volk darf hier rasten.",
+        "lat": 51.25789283,
+        "lon": 7.946102542,
+        "color": "yellow"
+    },
+    {
+        "title": "Saal",
+        "subtitle": "Damals eine Bastion gegen Eindringlinge aus dem OE.",
+        "lat": 51.24133984,
+        "lon": 7.949225022,
+        "color": "yellow"
+    },
+    {
+        "title": "Schützenhalle",
+        "subtitle": "Schützenfest und viele andere Events: Hier geht´s ab!",
+        "lat": 51.25973534,
+        "lon": 7.961652413,
+        "color": "orange"
+    },
+    {
+        "title": "Spielplatz",
+        "subtitle": "Rutsche, Schaukel, Sand: Ach, wie schön!",
+        "lat": 51.26040683,
+        "lon": 7.958645423,
+        "color": "purple"
+    },
+    {
+        "title": "Riesenschaukel",
+        "subtitle": "Schwing Dich über´s Lennetal!",
+        "lat": 51.23782425,
+        "lon": 7.996572161,
+        "color": "red"
+    },
+    {
+        "title": "Riesenbank",
+        "subtitle": "Einfach mal den Bimbam / die Seele baumeln lassen.",
+        "lat": 51.23739668,
+        "lon": 7.998694398,
+        "color": "red"
+    },
+    {
+        "title": "Panoramabilderrahmen",
+        "subtitle": "Mit feinstem Wildewiese/Sauerlandhintergrund.",
+        "lat": 51.23814816,
+        "lon": 8.003650287,
+        "color": "red"
+    },
+    {
+        "title": "Engelsflügel",
+        "subtitle": "Instagrammability aufm Schomberg",
+        "lat": 51.23718721,
+        "lon": 8.001468019,
+        "color": "red"
+    },
+    {
+        "title": "XXL-Murmelbahn",
+        "subtitle": "Kugelspaß für Groß und Mittel und Klein",
+        "lat": 51.24275355,
+        "lon": 8.006609195,
+        "color": "red"
+    },
+    {
+        "title": "Dachsbautenweg",
+        "subtitle": "Legendäre Geschichten spielen sich hier ab",
+        "lat": 51.25453939,
+        "lon": 7.948705769,
+        "color": "lightblue"
+    },
+    {
+        "title": "Hagener Stollen",
+        "subtitle": "Bergbaugeschichte aus dem Sauerland",
+        "lat": 51.26126574,
+        "lon": 7.960474336,
+        "color": "blue"
+    },
+    {
+        "title": "Mühlenteich",
+        "subtitle": "an der alten Hagener Mühle",
+        "lat": 51.2611335,
+        "lon": 7.957134736,
+        "color": "blue"
+    },
+    {
+        "title": "Wall",
+        "subtitle": "direkt neben der Sorpe spazieren",
+        "lat": 51.26112811,
+        "lon": 7.958200435,
+        "color": "blue"
+    }
+];
+
+let dorfkarte = null;
+let dorfMarker = [];
+
+const markerFarben = {lightgreen:'#86c779',yellow:'#f2c94c',blue:'#2f80ed',mediumred:'#d9534f',lightyellow:'#f6e58d',lightblue:'#74b9ff',darkgreen:'#277a45',darkred:'#9b2c2c',white:'#f5f5f5',mediumgreen:'#4fa66b',olive:'#808000',green:'#27ae60',darkorange:'#d96b00',darkgrey:'#555555',red:'#d63031',orange:'#f39c12',purple:'#8e44ad'};
+
+function kartenMarkerGroesse() {
+
+    if (!dorfkarte) {
+        return 32;
+    }
+
+    const zoom =
+        dorfkarte.getZoom() || 13;
+
+    /*
+       Je weiter hineingezoomt wird,
+       desto größer werden die Marker.
+       So bleiben sie auch auf Straßenniveau
+       gut sichtbar und touchbar.
+    */
+    const groesse =
+        32 * Math.pow(
+            1.45,
+            zoom - 13
+        );
+
+    return Math.round(
+        Math.max(
+            32,
+            Math.min(
+                110,
+                groesse
+            )
+        )
+    );
+}
+
+function erstelleKartenIcon(p, groesse) {
+
+    const farbe =
+        markerFarben[p.color] ||
+        '#43996f';
+
+    return L.divIcon({
+        className:'',
+        html:
+            '<div class="kartenMarker" style="background:' +
+            farbe +
+            '"></div>',
+        iconSize:[
+            groesse,
+            groesse
+        ],
+        iconAnchor:[
+            groesse / 2,
+            groesse
+        ],
+        popupAnchor:[
+            0,
+            -groesse
+        ]
+    });
+}
+
+function aktualisiereKartenMarkerGroesse() {
+
+    const groesse =
+        kartenMarkerGroesse();
+
+    dorfMarker.forEach(
+        function(eintrag) {
+
+            eintrag.marker.setIcon(
+                erstelleKartenIcon(
+                    eintrag.punkt,
+                    groesse
+                )
+            );
+        }
+    );
+}
+
+function zeigeKarte(){
+
+ document.getElementById('anzeige').style.display='none';
+ document.getElementById('mehrSeite').style.display='none';
+ document.getElementById('dorfladenSeite').style.display='none';
+ document.getElementById('kartenSeite').style.display='block';
+
+ aktiviereNavigation('nav-mehr');
+
+ if(!dorfkarte){
+
+  dorfkarte=L.map(
+      'dorfkarte',
+      {
+          zoomControl:true,
+          zoomSnap:0.1,
+          zoomDelta:0.5
+      }
+  );
+
+  L.maplibreGL({
+      style:'https://tiles.openfreemap.org/styles/liberty'
+  }).addTo(dorfkarte);
+
+  kartenPunkte.forEach(function(p){
+
+   const marker =
+       L.marker(
+          [p.lat,p.lon],
+          {
+              icon:
+                  erstelleKartenIcon(
+                      p,
+                      32
+                  )
+          }
+       )
+       .addTo(dorfkarte)
+       .bindPopup(
+          '<span class="kartenPopupTitel">' +
+          escapeHtml(p.title) +
+          '</span>' +
+          (p.subtitle
+            ? '<span class="kartenPopupText">' +
+              escapeHtml(p.subtitle) +
+              '</span>'
+            : ''),
+          {
+              maxWidth: 420,
+              minWidth: 280,
+              autoPanPadding: [40,40]
+          }
+       );
+
+   dorfMarker.push({
+       marker: marker,
+       punkt: p
+   });
+  });
+
+  dorfkarte.on(
+      'zoomend',
+      aktualisiereKartenMarkerGroesse
+  );
+ }
+
+ setTimeout(function(){
+
+    dorfkarte.invalidateSize();
+
+    const grenzen=
+        L.latLngBounds(
+            kartenPunkte.map(
+                p => [p.lat,p.lon]
+            )
+        );
+
+    /*
+       Nur sehr wenig Rand:
+       Dadurch liegen die äußersten Marker
+       fast am Rand der Stele,
+       bleiben aber vollständig sichtbar.
+    */
+    dorfkarte.fitBounds(
+        grenzen,
+        {
+            paddingTopLeft:[38,38],
+            paddingBottomRight:[38,38],
+            animate:false
+        }
+    );
+
+    aktualisiereKartenMarkerGroesse();
+
+ },250);
+}
+function escapeHtml(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');}
+
+/* ================================
+   AUTOMATISCHE RÜCKKEHR
+   NACH 5 MINUTEN
+   ================================ */
+
+let rueckkehrTimer;
+
+
+function timerNeuStarten() {
+
+
+    clearTimeout(
+        rueckkehrTimer
+    );
+
+
+    rueckkehrTimer =
+        setTimeout(
+
+            function() {
+
+                zeigeStart();
+
+            },
+
+            5 * 60 * 1000
+
+        );
+
+}
+
+
+document.addEventListener(
+    "click",
+    timerNeuStarten
+);
+
+
+document.addEventListener(
+    "touchstart",
+    timerNeuStarten
+);
+
+
+zeigeStart();
+
+timerNeuStarten();
+
+</script>
+
+</body>
+</html>
