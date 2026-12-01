@@ -1,30 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-01T02:58:44.215119+00:00",
-  "count": 20,
+  "checked_at": "2026-12-01T21:52:58.431268+00:00",
+  "count": 17,
   "events": [
-    {
-      "id": "63932864c5bfe40870dc5c30",
-      "calendarId": "63920b37cd99a40b7f17fe28",
-      "title": "Grüne Tonne",
-      "subtitle": "",
-      "dateStart": "2026-12-01T05:00:00Z",
-      "dateEnd": "2026-12-01T06:00:00Z",
-      "allDay": false,
-      "location": "",
-      "detailLink": ""
-    },
-    {
-      "id": "69596185f45bbf02f7a89dca",
-      "calendarId": "6627f51bfa31186e45907d42",
-      "title": "Hl. Messe",
-      "subtitle": "",
-      "dateStart": "2026-12-01T18:00:00Z",
-      "dateEnd": "2026-12-01T18:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
     {
       "id": "6aec910b682f14996ed12cda",
       "calendarId": "66dff32de54ef768264849bb",
@@ -43,17 +21,6 @@
       "subtitle": "",
       "dateStart": "2026-12-06T08:30:00Z",
       "dateEnd": "2026-12-06T11:00:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
-    {
-      "id": "695962489f66061361010fa8",
-      "calendarId": "6627f51bfa31186e45907d42",
-      "title": "Hochamt",
-      "subtitle": "",
-      "dateStart": "2026-12-06T08:30:00Z",
-      "dateEnd": "2026-12-06T09:30:00Z",
       "allDay": false,
       "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
       "detailLink": ""
