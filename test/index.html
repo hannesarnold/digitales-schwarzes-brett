@@ -2269,6 +2269,116 @@ nav {
     font-size: clamp(42px, 3.2vw, 64px) !important;
 }
 
+
+/* ==========================================================
+   TESTUMGEBUNG – RUNDE 3 / REALE STELE
+   Lange News absichern, Gruß zweizeilig, Mehr kompakter,
+   News/Termine und Stammtische kleiner skalieren.
+   ========================================================== */
+
+/* Oben etwas kompakter, damit unten dauerhaft Luft bleibt */
+.startVordergrund {
+    padding-bottom: 610px !important;
+}
+
+.startInfoBereich > .startKarte:first-child {
+    min-height: 195px !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+}
+
+.startDatum {
+    font-size: 46px !important;
+}
+
+.startUhrzeit {
+    font-size: 80px !important;
+    margin-top: 8px !important;
+}
+
+/* Lange Meldungen dürfen den QR-/Grußbereich nicht erreichen */
+#startNewsKarte {
+    max-height: 780px !important;
+}
+
+#startNewsBild {
+    max-height: 500px !important;
+    min-height: 280px !important;
+}
+
+#startNews {
+    font-size: 52px !important;
+    line-height: 1.1 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 4 !important;
+    overflow: hidden !important;
+}
+
+/* Begrüßung wie gewünscht zweizeilig */
+.startBegruessung {
+    flex-direction: column !important;
+    gap: 5px !important;
+    line-height: 1.05 !important;
+}
+
+.startBegruessung .grussZeile {
+    display: block !important;
+    font-size: 1.08em !important;
+    font-weight: 900 !important;
+}
+
+.startBegruessung .ortZeile {
+    display: block !important;
+    font-size: .90em !important;
+    font-weight: 750 !important;
+}
+
+/* Mehr-Seite: nicht nur Text, sondern ganze Kacheln kleiner */
+#mehrSeite .mehrGrid {
+    width: min(86%, 1500px) !important;
+    max-width: 1500px !important;
+    grid-auto-rows: 340px !important;
+    gap: 30px !important;
+}
+
+#mehrSeite .mehrButton {
+    height: 340px !important;
+    min-height: 340px !important;
+    padding: 28px 22px !important;
+    gap: 16px !important;
+}
+
+#mehrSeite .mehrButton:last-child {
+    width: calc((100% - 30px) / 2) !important;
+}
+
+#mehrSeite .mehrIcon {
+    font-size: 66px !important;
+}
+
+#mehrSeite .mehrButton > span:last-child {
+    font-size: clamp(38px, 2.8vw, 56px) !important;
+}
+
+/* News und Termine etwas kleiner als bisher:
+   mehr Einträge gleichzeitig sichtbar, weiterhin touch-tauglich */
+#anzeige.iframeAppack {
+    transform: scale(2.15) !important;
+    transform-origin: top left !important;
+    width: 46.512% !important;
+    height: 46.512% !important;
+}
+
+/* Stammtisch-Seite deutlich breiter darstellen.
+   Dadurch verschwindet der unnötige horizontale Scrollbereich. */
+#anzeige.iframeStammtische {
+    transform: scale(1.65) !important;
+    transform-origin: top left !important;
+    width: 60.606% !important;
+    height: 60.606% !important;
+}
+
 </style>
 
 <style>
@@ -2950,9 +3060,13 @@ function aktualisiereBegruessung() {
         gruss = "Guten Tag";
     }
 
-    element.textContent =
+    element.innerHTML =
+        '<span class="grussZeile">' +
         gruss +
-        " aus Hagen und Wildewiese";
+        '</span>' +
+        '<span class="ortZeile">' +
+        'aus Hagen und Wildewiese' +
+        '</span>';
 }
 
 function aktualisiereStartZeit() {
@@ -4156,12 +4270,26 @@ function zeigeIframe(url, modus) {
         .getElementById("anzeige");
 
     iframe.classList.remove(
-        "iframeChronik"
+        "iframeChronik",
+        "iframeAppack",
+        "iframeStammtische"
     );
 
     if (modus === "chronik") {
         iframe.classList.add(
             "iframeChronik"
+        );
+    }
+
+    if (modus === "appack") {
+        iframe.classList.add(
+            "iframeAppack"
+        );
+    }
+
+    if (modus === "stammtische") {
+        iframe.classList.add(
+            "iframeStammtische"
         );
     }
 
@@ -4252,7 +4380,8 @@ function zeigeStart() {
 function zeigeNews() {
 
     zeigeIframe(
-        urls.news
+        urls.news,
+        "appack"
     );
 
     aktiviereNavigation(
@@ -4269,7 +4398,8 @@ function zeigeNews() {
 function zeigeTermine() {
 
     zeigeIframe(
-        urls.termine
+        urls.termine,
+        "appack"
     );
 
     aktiviereNavigation(
@@ -4567,7 +4697,8 @@ function zeigeChronik() {
 function zeigeStammtische() {
 
     zeigeIframe(
-        urls.stammtische
+        urls.stammtische,
+        "stammtische"
     );
 
     aktiviereNavigation(
