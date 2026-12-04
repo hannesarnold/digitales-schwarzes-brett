@@ -1897,12 +1897,506 @@ nav {
     backdrop-filter: blur(9px);
 }
 
+
+/* ==========================================================
+   TESTUMGEBUNG – 100-DPI-STELE / APP-ANLEHNUNG
+   Nur test/index.html – Produktivseite bleibt unverändert.
+   ========================================================== */
+
+:root {
+    --app-gruen: #56a57e;
+    --app-gruen-dunkel: #256744;
+    --app-hell: rgba(255,255,255,.92);
+    --app-schatten: 0 12px 32px rgba(0,0,0,.16);
+}
+
+/* Startseite auf der realen 49"-Stele ruhiger und kompakter */
+.startVordergrund {
+    padding: 54px 70px 500px 70px !important;
+}
+
+.startHeadline {
+    width: min(86%, 1580px) !important;
+    padding: 16px 22px !important;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: var(--app-schatten) !important;
+}
+
+.startInfoBereich {
+    width: min(90%, 1760px) !important;
+    margin: 42px auto 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+}
+
+.startInfoBereich > .startKarte:first-child,
+#startWetterKarte {
+    min-height: 280px !important;
+}
+
+.startInfoBereich > .startKarte:first-child {
+    grid-column: 1 !important;
+}
+
+#startWetterKarte {
+    grid-column: 2 !important;
+}
+
+.startKarte {
+    background: var(--app-hell) !important;
+    border: 2px solid rgba(255,255,255,.62) !important;
+    border-radius: 30px !important;
+    box-shadow: var(--app-schatten) !important;
+    backdrop-filter: blur(7px) !important;
+}
+
+.startDatum {
+    font-size: 46px !important;
+    line-height: 1.12 !important;
+    color: var(--app-gruen-dunkel) !important;
+}
+
+.startUhrzeit {
+    font-size: 92px !important;
+    line-height: 1 !important;
+    margin-top: 16px !important;
+    color: #173a2a !important;
+}
+
+#startWetterKarte,
+#startNewsKarte {
+    padding: 30px 34px !important;
+}
+
+#startWetterKarte .startInfoTitel,
+#startNewsKarte .startInfoTitel {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 18px !important;
+    color: var(--app-gruen) !important;
+}
+
+/* Wetter kompakter – drei klare Spalten wie in der App */
+.wetterTage {
+    gap: 14px !important;
+}
+
+.wetterTag {
+    padding: 12px 8px !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.62) !important;
+}
+
+.wetterTagName {
+    font-size: 26px !important;
+}
+
+.wetterSymbol {
+    font-size: 48px !important;
+}
+
+.wetterTemperatur {
+    font-size: 38px !important;
+}
+
+.wetterText {
+    font-size: 20px !important;
+}
+
+.wetterMinMax {
+    font-size: 18px !important;
+}
+
+/* Meldung über die ganze Breite, Bild und Text nebeneinander */
+#startNewsKarte {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, .42fr) minmax(0, .58fr) !important;
+    grid-template-areas:
+        "label label"
+        "bild meldung"
+        "bild datum" !important;
+    column-gap: 34px !important;
+    row-gap: 12px !important;
+    align-items: start !important;
+    max-height: 920px !important;
+    overflow: hidden !important;
+}
+
+#startNewsKarte .startInfoTitel {
+    grid-area: label !important;
+}
+
+#startNewsBild {
+    grid-area: bild !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 610px !important;
+    min-height: 310px !important;
+    margin: 0 !important;
+    border-radius: 24px !important;
+    object-fit: cover !important;
+}
+
+#startNews {
+    grid-area: meldung !important;
+    font-size: 56px !important;
+    line-height: 1.12 !important;
+    font-weight: 850 !important;
+    align-self: end !important;
+}
+
+#startNewsDatum {
+    grid-area: datum !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    margin-top: 6px !important;
+}
+
+/* QR deutlich kleiner und klar vom Inhalt getrennt */
+.startQr {
+    right: 70px !important;
+    bottom: 62px !important;
+    width: min(20vw, 350px) !important;
+    padding: 13px !important;
+    border-radius: 24px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: var(--app-schatten) !important;
+}
+
+.startQrTitel {
+    font-size: 24px !important;
+    line-height: 1.12 !important;
+    margin-bottom: 8px !important;
+}
+
+.startBegruessung {
+    left: 70px !important;
+    bottom: 62px !important;
+    width: min(48vw, 830px) !important;
+    min-height: 105px !important;
+    padding: 20px 28px !important;
+    border-radius: 25px !important;
+    background: rgba(255,255,255,.90) !important;
+    box-shadow: var(--app-schatten) !important;
+    font-size: clamp(26px, 1.8vw, 38px) !important;
+}
+
+/* Untere Navigation stärker an die Wildes-Hagen-App angelehnt */
+#navigationBereich {
+    padding: 20px 46px 28px 46px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 -7px 26px rgba(0,0,0,.12) !important;
+}
+
+#navigation {
+    width: min(calc(100% - 40px), 1760px) !important;
+    max-width: 1760px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 14px !important;
+    border: 2px solid rgba(30,50,40,.10) !important;
+    border-radius: 60px !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 9px 28px rgba(0,0,0,.10) !important;
+}
+
+.navButton {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 178px !important;
+    padding: 18px 12px !important;
+    gap: 10px !important;
+    border-radius: 48px !important;
+    color: #151515 !important;
+}
+
+.navIcon,
+.navIcon svg {
+    width: 72px !important;
+    height: 72px !important;
+}
+
+.navButton span {
+    font-size: 42px !important;
+    line-height: 1.05 !important;
+    font-weight: 750 !important;
+}
+
+.navButton.aktiv {
+    color: var(--app-gruen) !important;
+    background: rgba(86,165,126,.15) !important;
+    font-weight: 850 !important;
+}
+
+/* ==========================================================
+   TESTUMGEBUNG – FEINSCHLIFF 1728 × 3072
+   Datum/Wetter getrennt, Wetter größer, QR größer,
+   Mehr-Symbole kleiner.
+   ========================================================== */
+
+/* Die Infokarten wieder klar untereinander */
+.startInfoBereich {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    width: min(88%, 1680px) !important;
+}
+
+.startInfoBereich > .startKarte:first-child,
+#startWetterKarte,
+#startNewsKarte {
+    grid-column: 1 !important;
+    width: 100% !important;
+}
+
+/* Datum / Uhrzeit: eigene kompakte Karte */
+.startInfoBereich > .startKarte:first-child {
+    min-height: 225px !important;
+    padding: 28px 36px !important;
+}
+
+.startDatum {
+    font-size: 50px !important;
+    line-height: 1.1 !important;
+}
+
+.startUhrzeit {
+    font-size: 98px !important;
+    line-height: 1 !important;
+    margin-top: 12px !important;
+}
+
+/* Wetter: eigene größere Karte */
+#startWetterKarte {
+    min-height: 360px !important;
+    padding: 30px 36px 34px 36px !important;
+}
+
+#startWetterKarte .startInfoTitel {
+    font-size: 46px !important;
+    margin-bottom: 20px !important;
+}
+
+.wetterTage {
+    gap: 18px !important;
+}
+
+.wetterTag {
+    min-height: 245px !important;
+    padding: 20px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.wetterTagName {
+    font-size: 34px !important;
+    margin-bottom: 12px !important;
+}
+
+.wetterSymbol {
+    font-size: 62px !important;
+    margin-bottom: 9px !important;
+}
+
+.wetterTemperatur {
+    font-size: 52px !important;
+}
+
+.wetterText {
+    font-size: 27px !important;
+    margin-top: 8px !important;
+}
+
+.wetterMinMax {
+    font-size: 23px !important;
+    margin-top: 9px !important;
+}
+
+/* Meldung bleibt über die volle Breite */
+#startNewsKarte {
+    grid-column: 1 !important;
+}
+
+/* QR wieder etwas größer, aber weiterhin außerhalb der Meldung */
+.startQr {
+    width: min(26vw, 430px) !important;
+    right: 64px !important;
+    bottom: 58px !important;
+    padding: 15px !important;
+}
+
+.startQrTitel {
+    font-size: 27px !important;
+    line-height: 1.12 !important;
+}
+
+/* Begrüßung passend zum größeren QR */
+.startBegruessung {
+    left: 64px !important;
+    bottom: 58px !important;
+    width: min(50vw, 860px) !important;
+}
+
+/* Mehr-Seite: Symbole auf App-nähere Größe zurücknehmen */
+#mehrSeite .mehrIcon {
+    font-size: 76px !important;
+    line-height: 1 !important;
+    margin-bottom: 4px !important;
+}
+
+#mehrSeite .mehrButton {
+    gap: 20px !important;
+}
+
+#mehrSeite .mehrButton > span:last-child {
+    font-size: clamp(42px, 3.2vw, 64px) !important;
+}
+
+
+/* ==========================================================
+   TESTUMGEBUNG – RUNDE 3 / REALE STELE
+   Lange News absichern, Gruß zweizeilig, Mehr kompakter,
+   News/Termine und Stammtische kleiner skalieren.
+   ========================================================== */
+
+/* Oben etwas kompakter, damit unten dauerhaft Luft bleibt */
+.startVordergrund {
+    padding-bottom: 610px !important;
+}
+
+.startInfoBereich > .startKarte:first-child {
+    min-height: 195px !important;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+}
+
+.startDatum {
+    font-size: 46px !important;
+}
+
+.startUhrzeit {
+    font-size: 80px !important;
+    margin-top: 8px !important;
+}
+
+/* Lange Meldungen dürfen den QR-/Grußbereich nicht erreichen */
+#startNewsKarte {
+    max-height: 780px !important;
+}
+
+#startNewsBild {
+    max-height: 500px !important;
+    min-height: 280px !important;
+}
+
+#startNews {
+    font-size: 52px !important;
+    line-height: 1.1 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 4 !important;
+    overflow: hidden !important;
+}
+
+/* Begrüßung wie gewünscht zweizeilig */
+.startBegruessung {
+    flex-direction: column !important;
+    gap: 5px !important;
+    line-height: 1.05 !important;
+}
+
+.startBegruessung .grussZeile {
+    display: block !important;
+    font-size: 1.08em !important;
+    font-weight: 900 !important;
+}
+
+.startBegruessung .ortZeile {
+    display: block !important;
+    font-size: .90em !important;
+    font-weight: 750 !important;
+}
+
+/* Mehr-Seite: nicht nur Text, sondern ganze Kacheln kleiner */
+#mehrSeite .mehrGrid {
+    width: min(86%, 1500px) !important;
+    max-width: 1500px !important;
+    grid-auto-rows: 340px !important;
+    gap: 30px !important;
+}
+
+#mehrSeite .mehrButton {
+    height: 340px !important;
+    min-height: 340px !important;
+    padding: 28px 22px !important;
+    gap: 16px !important;
+}
+
+#mehrSeite .mehrButton:last-child {
+    width: calc((100% - 30px) / 2) !important;
+}
+
+#mehrSeite .mehrIcon {
+    font-size: 66px !important;
+}
+
+#mehrSeite .mehrButton > span:last-child {
+    font-size: clamp(44px, 3.2vw, 64px) !important;
+}
+
+/* News und Termine etwas kleiner als bisher:
+   mehr Einträge gleichzeitig sichtbar, weiterhin touch-tauglich */
+#anzeige.iframeAppack {
+    transform: scale(2.85) !important;
+    transform-origin: top left !important;
+    width: 35.088% !important;
+    height: 35.088% !important;
+}
+
+/* Stammtisch-Seite deutlich breiter darstellen.
+   Dadurch verschwindet der unnötige horizontale Scrollbereich. */
+#anzeige.iframeStammtische {
+    transform: scale(2.25) !important;
+    transform-origin: top left !important;
+    width: 44.444% !important;
+    height: 44.444% !important;
+}
+
+
+/* ==========================================================
+   TESTUMGEBUNG – NAVIGATION BUTTONS KLARER TRENNEN
+   ========================================================== */
+
+.navButton {
+    background: rgba(255,255,255,.82) !important;
+    border: 2px solid rgba(23,58,42,.10) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.07) !important;
+}
+
+.navButton.aktiv {
+    background: rgba(86,165,126,.18) !important;
+    border-color: rgba(86,165,126,.22) !important;
+    box-shadow: 0 6px 16px rgba(67,153,111,.16) !important;
+}
+
+.navButton:active {
+    transform: scale(.97) !important;
+}
+
 </style>
+
+
+<!-- LIVE-DESIGN v0.14.0 · optimiert für 100 DPI -->
 </head>
 
 
 <body>
-
 <div id="app">
 
 <div id="verbindungsHinweis">
@@ -2559,9 +3053,13 @@ function aktualisiereBegruessung() {
         gruss = "Guten Tag";
     }
 
-    element.textContent =
+    element.innerHTML =
+        '<span class="grussZeile">' +
         gruss +
-        " aus Hagen und Wildewiese";
+        '</span>' +
+        '<span class="ortZeile">' +
+        'aus Hagen und Wildewiese' +
+        '</span>';
 }
 
 function aktualisiereStartZeit() {
@@ -3765,12 +4263,26 @@ function zeigeIframe(url, modus) {
         .getElementById("anzeige");
 
     iframe.classList.remove(
-        "iframeChronik"
+        "iframeChronik",
+        "iframeAppack",
+        "iframeStammtische"
     );
 
     if (modus === "chronik") {
         iframe.classList.add(
             "iframeChronik"
+        );
+    }
+
+    if (modus === "appack") {
+        iframe.classList.add(
+            "iframeAppack"
+        );
+    }
+
+    if (modus === "stammtische") {
+        iframe.classList.add(
+            "iframeStammtische"
         );
     }
 
@@ -3861,7 +4373,8 @@ function zeigeStart() {
 function zeigeNews() {
 
     zeigeIframe(
-        urls.news
+        urls.news,
+        "appack"
     );
 
     aktiviereNavigation(
@@ -3878,7 +4391,8 @@ function zeigeNews() {
 function zeigeTermine() {
 
     zeigeIframe(
-        urls.termine
+        urls.termine,
+        "appack"
     );
 
     aktiviereNavigation(
@@ -4176,7 +4690,8 @@ function zeigeChronik() {
 function zeigeStammtische() {
 
     zeigeIframe(
-        urls.stammtische
+        urls.stammtische,
+        "stammtische"
     );
 
     aktiviereNavigation(
