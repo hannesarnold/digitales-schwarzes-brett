@@ -2143,6 +2143,132 @@ nav {
     opacity: .70 !important;
 }
 
+
+/* ==========================================================
+   TESTUMGEBUNG – FEINSCHLIFF 1728 × 3072
+   Datum/Wetter getrennt, Wetter größer, QR größer,
+   Mehr-Symbole kleiner.
+   ========================================================== */
+
+/* Die Infokarten wieder klar untereinander */
+.startInfoBereich {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    width: min(88%, 1680px) !important;
+}
+
+.startInfoBereich > .startKarte:first-child,
+#startWetterKarte,
+#startNewsKarte {
+    grid-column: 1 !important;
+    width: 100% !important;
+}
+
+/* Datum / Uhrzeit: eigene kompakte Karte */
+.startInfoBereich > .startKarte:first-child {
+    min-height: 225px !important;
+    padding: 28px 36px !important;
+}
+
+.startDatum {
+    font-size: 50px !important;
+    line-height: 1.1 !important;
+}
+
+.startUhrzeit {
+    font-size: 98px !important;
+    line-height: 1 !important;
+    margin-top: 12px !important;
+}
+
+/* Wetter: eigene größere Karte */
+#startWetterKarte {
+    min-height: 360px !important;
+    padding: 30px 36px 34px 36px !important;
+}
+
+#startWetterKarte .startInfoTitel {
+    font-size: 46px !important;
+    margin-bottom: 20px !important;
+}
+
+.wetterTage {
+    gap: 18px !important;
+}
+
+.wetterTag {
+    min-height: 245px !important;
+    padding: 20px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.wetterTagName {
+    font-size: 34px !important;
+    margin-bottom: 12px !important;
+}
+
+.wetterSymbol {
+    font-size: 62px !important;
+    margin-bottom: 9px !important;
+}
+
+.wetterTemperatur {
+    font-size: 52px !important;
+}
+
+.wetterText {
+    font-size: 27px !important;
+    margin-top: 8px !important;
+}
+
+.wetterMinMax {
+    font-size: 23px !important;
+    margin-top: 9px !important;
+}
+
+/* Meldung bleibt über die volle Breite */
+#startNewsKarte {
+    grid-column: 1 !important;
+}
+
+/* QR wieder etwas größer, aber weiterhin außerhalb der Meldung */
+.startQr {
+    width: min(26vw, 430px) !important;
+    right: 64px !important;
+    bottom: 58px !important;
+    padding: 15px !important;
+}
+
+.startQrTitel {
+    font-size: 27px !important;
+    line-height: 1.12 !important;
+}
+
+/* Begrüßung passend zum größeren QR */
+.startBegruessung {
+    left: 64px !important;
+    bottom: 58px !important;
+    width: min(50vw, 860px) !important;
+}
+
+/* Mehr-Seite: Symbole auf App-nähere Größe zurücknehmen */
+#mehrSeite .mehrIcon {
+    font-size: 76px !important;
+    line-height: 1 !important;
+    margin-bottom: 4px !important;
+}
+
+#mehrSeite .mehrButton {
+    gap: 20px !important;
+}
+
+#mehrSeite .mehrButton > span:last-child {
+    font-size: clamp(42px, 3.2vw, 64px) !important;
+}
+
 </style>
 
 <style>
