@@ -1898,6 +1898,251 @@ nav {
     backdrop-filter: blur(9px);
 }
 
+
+/* ==========================================================
+   TESTUMGEBUNG – 100-DPI-STELE / APP-ANLEHNUNG
+   Nur test/index.html – Produktivseite bleibt unverändert.
+   ========================================================== */
+
+:root {
+    --app-gruen: #56a57e;
+    --app-gruen-dunkel: #256744;
+    --app-hell: rgba(255,255,255,.92);
+    --app-schatten: 0 12px 32px rgba(0,0,0,.16);
+}
+
+/* Startseite auf der realen 49"-Stele ruhiger und kompakter */
+.startVordergrund {
+    padding: 54px 70px 500px 70px !important;
+}
+
+.startHeadline {
+    width: min(86%, 1580px) !important;
+    padding: 16px 22px !important;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: var(--app-schatten) !important;
+}
+
+.startInfoBereich {
+    width: min(90%, 1760px) !important;
+    margin: 42px auto 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+}
+
+.startInfoBereich > .startKarte:first-child,
+#startWetterKarte {
+    min-height: 280px !important;
+}
+
+.startInfoBereich > .startKarte:first-child {
+    grid-column: 1 !important;
+}
+
+#startWetterKarte {
+    grid-column: 2 !important;
+}
+
+.startKarte {
+    background: var(--app-hell) !important;
+    border: 2px solid rgba(255,255,255,.62) !important;
+    border-radius: 30px !important;
+    box-shadow: var(--app-schatten) !important;
+    backdrop-filter: blur(7px) !important;
+}
+
+.startDatum {
+    font-size: 46px !important;
+    line-height: 1.12 !important;
+    color: var(--app-gruen-dunkel) !important;
+}
+
+.startUhrzeit {
+    font-size: 92px !important;
+    line-height: 1 !important;
+    margin-top: 16px !important;
+    color: #173a2a !important;
+}
+
+#startWetterKarte,
+#startNewsKarte {
+    padding: 30px 34px !important;
+}
+
+#startWetterKarte .startInfoTitel,
+#startNewsKarte .startInfoTitel {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 18px !important;
+    color: var(--app-gruen) !important;
+}
+
+/* Wetter kompakter – drei klare Spalten wie in der App */
+.wetterTage {
+    gap: 14px !important;
+}
+
+.wetterTag {
+    padding: 12px 8px !important;
+    border-radius: 20px !important;
+    background: rgba(255,255,255,.62) !important;
+}
+
+.wetterTagName {
+    font-size: 26px !important;
+}
+
+.wetterSymbol {
+    font-size: 48px !important;
+}
+
+.wetterTemperatur {
+    font-size: 38px !important;
+}
+
+.wetterText {
+    font-size: 20px !important;
+}
+
+.wetterMinMax {
+    font-size: 18px !important;
+}
+
+/* Meldung über die ganze Breite, Bild und Text nebeneinander */
+#startNewsKarte {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, .42fr) minmax(0, .58fr) !important;
+    grid-template-areas:
+        "label label"
+        "bild meldung"
+        "bild datum" !important;
+    column-gap: 34px !important;
+    row-gap: 12px !important;
+    align-items: start !important;
+    max-height: 920px !important;
+    overflow: hidden !important;
+}
+
+#startNewsKarte .startInfoTitel {
+    grid-area: label !important;
+}
+
+#startNewsBild {
+    grid-area: bild !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 610px !important;
+    min-height: 310px !important;
+    margin: 0 !important;
+    border-radius: 24px !important;
+    object-fit: cover !important;
+}
+
+#startNews {
+    grid-area: meldung !important;
+    font-size: 56px !important;
+    line-height: 1.12 !important;
+    font-weight: 850 !important;
+    align-self: end !important;
+}
+
+#startNewsDatum {
+    grid-area: datum !important;
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    margin-top: 6px !important;
+}
+
+/* QR deutlich kleiner und klar vom Inhalt getrennt */
+.startQr {
+    right: 70px !important;
+    bottom: 62px !important;
+    width: min(20vw, 350px) !important;
+    padding: 13px !important;
+    border-radius: 24px !important;
+    background: rgba(255,255,255,.94) !important;
+    box-shadow: var(--app-schatten) !important;
+}
+
+.startQrTitel {
+    font-size: 24px !important;
+    line-height: 1.12 !important;
+    margin-bottom: 8px !important;
+}
+
+.startBegruessung {
+    left: 70px !important;
+    bottom: 62px !important;
+    width: min(48vw, 830px) !important;
+    min-height: 105px !important;
+    padding: 20px 28px !important;
+    border-radius: 25px !important;
+    background: rgba(255,255,255,.90) !important;
+    box-shadow: var(--app-schatten) !important;
+    font-size: clamp(26px, 1.8vw, 38px) !important;
+}
+
+/* Untere Navigation stärker an die Wildes-Hagen-App angelehnt */
+#navigationBereich {
+    padding: 20px 46px 28px 46px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 -7px 26px rgba(0,0,0,.12) !important;
+}
+
+#navigation {
+    width: min(calc(100% - 40px), 1760px) !important;
+    max-width: 1760px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 14px !important;
+    border: 2px solid rgba(30,50,40,.10) !important;
+    border-radius: 60px !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 9px 28px rgba(0,0,0,.10) !important;
+}
+
+.navButton {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 178px !important;
+    padding: 18px 12px !important;
+    gap: 10px !important;
+    border-radius: 48px !important;
+    color: #151515 !important;
+}
+
+.navIcon,
+.navIcon svg {
+    width: 72px !important;
+    height: 72px !important;
+}
+
+.navButton span {
+    font-size: 42px !important;
+    line-height: 1.05 !important;
+    font-weight: 750 !important;
+}
+
+.navButton.aktiv {
+    color: var(--app-gruen) !important;
+    background: rgba(86,165,126,.15) !important;
+    font-weight: 850 !important;
+}
+
+/* Testhinweis klein halten, damit er die reale Ansicht kaum beeinflusst */
+#testumgebungHinweis {
+    top: 12px !important;
+    right: 12px !important;
+    padding: 7px 11px !important;
+    font-size: 12px !important;
+    opacity: .70 !important;
+}
+
 </style>
 
 <style>
