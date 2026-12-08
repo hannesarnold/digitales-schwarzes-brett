@@ -1,19 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-08T11:11:13.379989+00:00",
-  "count": 15,
+  "checked_at": "2026-12-08T22:35:47.168460+00:00",
+  "count": 14,
   "events": [
-    {
-      "id": "69596185f45bbf02f7a89dcb",
-      "calendarId": "6627f51bfa31186e45907d42",
-      "title": "Hl. Messe",
-      "subtitle": "",
-      "dateStart": "2026-12-08T18:00:00Z",
-      "dateEnd": "2026-12-08T18:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
     {
       "id": "6aa2a83c596d8b538b659157",
       "calendarId": "6329b0e6ff52ef13c6a86e2e",
