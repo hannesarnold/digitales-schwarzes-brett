@@ -1,19 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-11T07:46:32.875086+00:00",
-  "count": 14,
+  "checked_at": "2026-12-12T01:49:14.118513+00:00",
+  "count": 13,
   "events": [
-    {
-      "id": "6aa2a83c596d8b538b659157",
-      "calendarId": "6329b0e6ff52ef13c6a86e2e",
-      "title": "Musikhaus Kids 🪩DISCO🪩",
-      "subtitle": "",
-      "dateStart": "2026-12-11T16:00:00Z",
-      "dateEnd": "2026-12-11T18:00:00Z",
-      "allDay": false,
-      "location": "Musikhaus, Auf dem Kampe 10a, Sundern (Sauerland)",
-      "detailLink": ""
-    },
     {
       "id": "63920be3c5bfe40870dae385",
       "calendarId": "63920b37cd99a40b7f17fe28",
