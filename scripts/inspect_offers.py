@@ -1,0 +1,177 @@
+from __future__ import annotations
+
+import json
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+URL = "https://appack.de/rest-api/drender/63a1a079e4b044b560631974"
+
+
+def safe_url(url):
+    try:
+        p = urlsplit(url)
+        return f"{p.scheme}://{p.netloc}{p.path}"
+    except Exception:
+        return "(unlesbar)"
+
+
+def main():
+    report = {
+        "page_url": URL,
+        "title": "",
+        "body_text": "",
+        "images": [],
+        "links": [],
+        "json_candidates": [],
+        "responses": [],
+    }
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(
+            viewport={"width": 1400, "height": 2200},
+            locale="de-DE",
+        )
+
+        def on_response(response):
+            try:
+                host = (urlsplit(response.url).hostname or "").lower()
+            except Exception:
+                host = ""
+
+            if not (
+                host == "appack.de"
+                or host.endswith(".appack.de")
+            ):
+                return
+
+            report["responses"].append({
+                "url": safe_url(response.url),
+                "status": response.status,
+                "content_type": response.headers.get("content-type", ""),
+            })
+
+            try:
+                payload = response.json()
+            except Exception:
+                return
+
+            def walk(value, path="$"):
+                if isinstance(value, dict):
+                    keys = list(value.keys())
+                    interesting = {}
+                    for key, child in value.items():
+                        k = key.lower()
+                        if any(term in k for term in (
+                            "title", "name", "text", "html",
+                            "image", "img", "media", "url",
+                            "date", "created", "updated"
+                        )):
+                            if isinstance(child, (str, int, float, bool)) or child is None:
+                                text = "" if child is None else str(child).strip()
+                                if len(text) > 400:
+                                    text = text[:400] + "…"
+                                interesting[key] = text
+                    if interesting:
+                        report["json_candidates"].append({
+                            "path": path,
+                            "fields": interesting,
+                            "keys": keys[:40],
+                        })
+                    for key, child in value.items():
+                        walk(child, f"{path}.{key}")
+                elif isinstance(value, list):
+                    for i, child in enumerate(value[:100]):
+                        walk(child, f"{path}[{i}]")
+
+            walk(payload)
+
+        page.on("response", on_response)
+
+        page.goto(URL, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(12000)
+
+        report["title"] = page.title()
+
+        try:
+            body = page.locator("body").inner_text(timeout=5000)
+            report["body_text"] = body[:12000]
+        except Exception:
+            pass
+
+        try:
+            images = page.locator("img").evaluate_all(
+                """els => els.map(el => ({
+                    src: el.currentSrc || el.src || "",
+                    alt: el.alt || "",
+                    width: el.naturalWidth || 0,
+                    height: el.naturalHeight || 0
+                }))"""
+            )
+            clean = []
+            seen = set()
+            for item in images:
+                src = item.get("src", "")
+                if not src or src in seen:
+                    continue
+                seen.add(src)
+                clean.append({
+                    "src": src,
+                    "alt": item.get("alt", ""),
+                    "width": item.get("width", 0),
+                    "height": item.get("height", 0),
+                })
+            report["images"] = clean[:80]
+        except Exception:
+            pass
+
+        try:
+            links = page.locator("a").evaluate_all(
+                """els => els.map(el => ({
+                    href: el.href || "",
+                    text: (el.innerText || "").trim()
+                }))"""
+            )
+            clean = []
+            seen = set()
+            for item in links:
+                href = item.get("href", "")
+                key = (href, item.get("text", ""))
+                if not href or key in seen:
+                    continue
+                seen.add(key)
+                clean.append(item)
+            report["links"] = clean[:80]
+        except Exception:
+            pass
+
+        browser.close()
+
+    # doppelte JSON-Kandidaten reduzieren
+    unique = []
+    seen = set()
+    for item in report["json_candidates"]:
+        key = json.dumps(item["fields"], sort_keys=True, ensure_ascii=False)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(item)
+    report["json_candidates"] = unique[:80]
+
+    # Antwortliste deduplizieren
+    unique_responses = []
+    seen_resp = set()
+    for item in report["responses"]:
+        key = (item["url"], item["status"], item["content_type"])
+        if key in seen_resp:
+            continue
+        seen_resp.add(key)
+        unique_responses.append(item)
+    report["responses"] = unique_responses[:80]
+
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
