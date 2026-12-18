@@ -27,6 +27,8 @@ def main():
         "json_candidates": [],
         "responses": [],
         "worksheet_raw": "",
+        "html_snippets": [],
+        "scripts": [],
     }
 
     with sync_playwright() as p:
@@ -125,6 +127,49 @@ def main():
             report["worksheet_error"] = str(exc)[:500]
 
         report["title"] = page.title()
+
+        try:
+            html = page.content()
+            needles = [
+                "worksheet",
+                "workbook",
+                "63a1a106",
+                "Angebote",
+                "angebot",
+                "row",
+                "record",
+            ]
+            snippets = []
+            lower = html.lower()
+            for needle in needles:
+                start = 0
+                needle_lower = needle.lower()
+                while True:
+                    pos = lower.find(needle_lower, start)
+                    if pos < 0:
+                        break
+                    snippets.append(
+                        html[max(0, pos - 900): min(len(html), pos + 1800)]
+                    )
+                    start = pos + len(needle_lower)
+                    if len(snippets) >= 30:
+                        break
+                if len(snippets) >= 30:
+                    break
+            report["html_snippets"] = snippets[:30]
+        except Exception:
+            pass
+
+        try:
+            scripts = page.locator("script").evaluate_all(
+                """els => els.map(el => ({
+                    src: el.src || "",
+                    text: (el.textContent || "").trim().slice(0, 8000)
+                }))"""
+            )
+            report["scripts"] = scripts[:60]
+        except Exception:
+            pass
 
         try:
             body = page.locator("body").inner_text(timeout=5000)
