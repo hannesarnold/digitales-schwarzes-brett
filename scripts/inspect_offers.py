@@ -114,7 +114,11 @@ def main():
         # Den öffentlichen Worksheet-Endpunkt mit derselben
         # Browser-Sitzung direkt abrufen.
         try:
-            ws = page.request.get(WORKSHEET_URL, timeout=30000)
+            ws = page.request.post(
+                WORKSHEET_URL,
+                data={},
+                timeout=30000,
+            )
             report["worksheet_status"] = ws.status
             report["worksheet_raw"] = ws.text()[:30000]
         except Exception as exc:
