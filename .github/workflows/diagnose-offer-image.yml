@@ -1,0 +1,17 @@
+name: Angebotsbild prüfen
+
+on:
+  push:
+    branches:
+      - diagnose-offer-image
+    paths:
+      - ".github/workflows/diagnose-offer-image.yml"
+      - "scripts/diagnose_offer_image.py"
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Angebotsbild-Endpunkt prüfen
+        run: python scripts/diagnose_offer_image.py
