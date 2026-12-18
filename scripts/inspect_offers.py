@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright
 
 URL = "https://appack.de/rest-api/drender/63a1a079e4b044b560631974"
 WORKSHEET_URL = "https://appack.de/rest-api/public/workbook/worksheet/63a1a106e4b044b560631988"
+COLLECTION_URL = "https://appack.de/rest-api/public/workbook/worksheet/63a1a106e4b044b560631975"
 
 
 def safe_url(url):
@@ -29,6 +30,8 @@ def main():
         "worksheet_raw": "",
         "html_snippets": [],
         "scripts": [],
+        "collection_test": {},
+        "workbook_js_snippets": [],
     }
 
     with sync_playwright() as p:
@@ -127,6 +130,68 @@ def main():
             report["worksheet_error"] = str(exc)[:500]
 
         report["title"] = page.title()
+
+        # Eigentlichen Beitrags-Datenspeicher direkt im Seitenkontext testen.
+        try:
+            report["collection_test"] = page.evaluate(
+                """async (url) => {
+                    const variants = [
+                        {},
+                        {
+                            filter: {},
+                            offset: 0,
+                            limit: 20,
+                            sort: "_autoId",
+                            direction: "desc"
+                        }
+                    ];
+                    const out = [];
+                    for (const body of variants) {
+                        const r = await fetch(url, {
+                            method: "POST",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify(body)
+                        });
+                        out.push({
+                            status: r.status,
+                            text: (await r.text()).slice(0, 30000)
+                        });
+                    }
+                    return {variants: out};
+                }""",
+                COLLECTION_URL,
+            )
+        except Exception as exc:
+            report["collection_test"] = {
+                "error": str(exc)[:500]
+            }
+
+        # Workbook-JavaScript untersuchen: so sehen wir, ob Appack
+        # spezielle Header oder ein besonderes Antwortformat nutzt.
+        try:
+            js_response = page.request.get(
+                "https://cdn.appack.de/modules/appack.workbook-1.4.1.js",
+                timeout=30000,
+            )
+            js_text = js_response.text()
+            js_lower = js_text.lower()
+            js_snippets = []
+            for needle in (
+                "worksheet/",
+                "function load",
+                "load:",
+                "workbook.load",
+                "fetch(",
+                "$.ajax",
+            ):
+                pos = js_lower.find(needle.lower())
+                if pos >= 0:
+                    js_snippets.append(
+                        js_text[max(0, pos - 1800): min(len(js_text), pos + 5000)]
+                    )
+            report["workbook_js_snippets"] = js_snippets[:12]
+        except Exception:
+            pass
 
         try:
             html = page.content()
