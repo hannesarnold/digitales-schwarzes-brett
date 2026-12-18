@@ -48,11 +48,21 @@ def main():
             ):
                 return
 
-            report["responses"].append({
+            entry = {
                 "url": safe_url(response.url),
                 "status": response.status,
                 "content_type": response.headers.get("content-type", ""),
-            })
+            }
+
+            if "/rest-api/public/workbook/worksheet/" in response.url:
+                try:
+                    entry["method"] = response.request.method
+                    post_data = response.request.post_data or ""
+                    entry["post_data"] = post_data[:5000]
+                except Exception:
+                    pass
+
+            report["responses"].append(entry)
 
             if "/rest-api/public/workbook/worksheet/" in response.url:
                 try:
