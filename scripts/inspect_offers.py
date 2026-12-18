@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 URL = "https://appack.de/rest-api/drender/63a1a079e4b044b560631974"
+WORKSHEET_URL = "https://appack.de/rest-api/public/workbook/worksheet/63a1a106e4b044b560631988"
 
 
 def safe_url(url):
@@ -99,6 +100,15 @@ def main():
 
         page.goto(URL, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(12000)
+
+        # Den öffentlichen Worksheet-Endpunkt mit derselben
+        # Browser-Sitzung direkt abrufen.
+        try:
+            ws = page.request.get(WORKSHEET_URL, timeout=30000)
+            report["worksheet_status"] = ws.status
+            report["worksheet_raw"] = ws.text()[:30000]
+        except Exception as exc:
+            report["worksheet_error"] = str(exc)[:500]
 
         report["title"] = page.title()
 
