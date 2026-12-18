@@ -25,6 +25,7 @@ def main():
         "links": [],
         "json_candidates": [],
         "responses": [],
+        "worksheet_raw": "",
     }
 
     with sync_playwright() as p:
@@ -51,6 +52,13 @@ def main():
                 "status": response.status,
                 "content_type": response.headers.get("content-type", ""),
             })
+
+            if "/rest-api/public/workbook/worksheet/" in response.url:
+                try:
+                    raw = response.body().decode("utf-8", errors="replace")
+                    report["worksheet_raw"] = raw[:30000]
+                except Exception:
+                    pass
 
             try:
                 payload = response.json()
