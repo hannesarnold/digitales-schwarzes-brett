@@ -1,19 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-20T06:57:09.880468+00:00",
-  "count": 9,
+  "checked_at": "2026-12-20T13:40:33.968790+00:00",
+  "count": 8,
   "events": [
-    {
-      "id": "695962489f66061361010fa9",
-      "calendarId": "6627f51bfa31186e45907d42",
-      "title": "Hochamt",
-      "subtitle": "",
-      "dateStart": "2026-12-20T08:30:00Z",
-      "dateEnd": "2026-12-20T09:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
     {
       "id": "69596185f45bbf02f7a89dcd",
       "calendarId": "6627f51bfa31186e45907d42",
