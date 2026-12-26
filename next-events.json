@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-26T07:47:18.609066+00:00",
-  "count": 7,
+  "checked_at": "2026-12-26T15:10:04.403821+00:00",
+  "count": 6,
   "events": [
     {
       "id": "675b4963a884a224cfe4a555",
@@ -23,17 +23,6 @@
       "dateEnd": "2026-12-26T22:59:59.999Z",
       "allDay": true,
       "location": "",
-      "detailLink": ""
-    },
-    {
-      "id": "6b29474ef722029af53f5d1a",
-      "calendarId": "6329b0e6ff52ef13c6a86e2e",
-      "title": "Hochamt mit Kindersegnung",
-      "subtitle": "Festliches Weihnachtshochamt mit Con Brio",
-      "dateStart": "2026-12-26T10:00:00Z",
-      "dateEnd": "2026-12-26T11:00:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
       "detailLink": ""
     },
     {
