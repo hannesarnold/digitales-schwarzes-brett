@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-26T19:37:32.440763+00:00",
-  "count": 6,
+  "checked_at": "2026-12-26T23:55:27.594232+00:00",
+  "count": 5,
   "events": [
     {
       "id": "675b4963a884a224cfe4a555",
@@ -10,17 +10,6 @@
       "subtitle": "",
       "dateStart": "2026-12-22T23:00:00Z",
       "dateEnd": "2027-01-06T22:59:59.999Z",
-      "allDay": true,
-      "location": "",
-      "detailLink": ""
-    },
-    {
-      "id": "675b4f4ea884a224cfe50d6d",
-      "calendarId": "675b4a4102d2892375be8142",
-      "title": "2. Weihnachtstag",
-      "subtitle": "",
-      "dateStart": "2026-12-25T23:00:00Z",
-      "dateEnd": "2026-12-26T22:59:59.999Z",
       "allDay": true,
       "location": "",
       "detailLink": ""
