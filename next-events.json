@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-28T12:13:38.048981+00:00",
-  "count": 3,
+  "checked_at": "2026-12-28T22:53:13.993675+00:00",
+  "count": 5,
   "events": [
     {
       "id": "675b4963a884a224cfe4a555",
@@ -34,6 +34,28 @@
       "dateEnd": "2026-12-29T18:30:00Z",
       "allDay": false,
       "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b327bfe0c671b5cb323b026",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Dorfladen ganztägig geöffnet",
+      "subtitle": "",
+      "dateStart": "2026-12-29T23:00:00Z",
+      "dateEnd": "2026-12-30T22:59:59.999Z",
+      "allDay": true,
+      "location": "Dorfladen Hagen, Hagener Straße, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b327b6600ecccf1a20410ea",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Dorfladen bis 12:30 Uhr geöffnet (Silvester)",
+      "subtitle": "",
+      "dateStart": "2026-12-30T23:00:00Z",
+      "dateEnd": "2026-12-31T22:59:59.999Z",
+      "allDay": true,
+      "location": "",
       "detailLink": ""
     }
   ]
