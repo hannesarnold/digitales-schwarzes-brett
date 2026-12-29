@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-29T04:49:56.179890+00:00",
-  "count": 5,
+  "checked_at": "2026-12-29T13:52:22.941853+00:00",
+  "count": 4,
   "events": [
     {
       "id": "675b4963a884a224cfe4a555",
@@ -11,17 +11,6 @@
       "dateStart": "2026-12-22T23:00:00Z",
       "dateEnd": "2027-01-06T22:59:59.999Z",
       "allDay": true,
-      "location": "",
-      "detailLink": ""
-    },
-    {
-      "id": "63932864c5bfe40870dc5c31",
-      "calendarId": "63920b37cd99a40b7f17fe28",
-      "title": "Grüne Tonne",
-      "subtitle": "",
-      "dateStart": "2026-12-29T05:00:00Z",
-      "dateEnd": "2026-12-29T06:00:00Z",
-      "allDay": false,
       "location": "",
       "detailLink": ""
     },
