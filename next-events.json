@@ -1,30 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-29T13:52:22.941853+00:00",
-  "count": 4,
+  "checked_at": "2026-12-29T21:43:57.697337+00:00",
+  "count": 20,
   "events": [
-    {
-      "id": "675b4963a884a224cfe4a555",
-      "calendarId": "675b47e9a884a224cfe4a16d",
-      "title": "Weihnachtsferien",
-      "subtitle": "",
-      "dateStart": "2026-12-22T23:00:00Z",
-      "dateEnd": "2027-01-06T22:59:59.999Z",
-      "allDay": true,
-      "location": "",
-      "detailLink": ""
-    },
-    {
-      "id": "69596185f45bbf02f7a89dce",
-      "calendarId": "6627f51bfa31186e45907d42",
-      "title": "Hl. Messe",
-      "subtitle": "",
-      "dateStart": "2026-12-29T18:00:00Z",
-      "dateEnd": "2026-12-29T18:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
     {
       "id": "6b327bfe0c671b5cb323b026",
       "calendarId": "6329b0e6ff52ef13c6a86e2e",
@@ -45,6 +23,204 @@
       "dateEnd": "2026-12-31T22:59:59.999Z",
       "allDay": true,
       "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "6b327ab000ecccf1a203fd82",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Dorfladen geschlossen (Inventur)",
+      "subtitle": "",
+      "dateStart": "2027-01-01T23:00:00Z",
+      "dateEnd": "2027-01-02T22:59:59.999Z",
+      "allDay": true,
+      "location": "Dorfladen Hagen, Hagener Straße, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b30b6790c671b5cb309d39a",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hl. Messe",
+      "subtitle": "",
+      "dateStart": "2027-01-05T18:00:00Z",
+      "dateEnd": "2027-01-05T18:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "675b4963a884a224cfe4a555",
+      "calendarId": "675b47e9a884a224cfe4a16d",
+      "title": "Ende der Weihnachtsferien",
+      "subtitle": "",
+      "dateStart": "2027-01-05T23:00:00Z",
+      "dateEnd": "2027-01-06T22:59:59.999Z",
+      "allDay": true,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c4825c80eb3b8187c5b3",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Klangschalenabend",
+      "subtitle": "",
+      "dateStart": "2027-01-07T18:00:00Z",
+      "dateEnd": "2027-01-07T20:00:00Z",
+      "allDay": false,
+      "location": "Pfarrheim, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c4f6c21bbac1efddaebb",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Sternsinger und Sternsingerinnen",
+      "subtitle": "",
+      "dateStart": "2027-01-08T23:00:00Z",
+      "dateEnd": "2027-01-09T22:59:59.999Z",
+      "allDay": true,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c5335c80eb3b8187dca6",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Generalversammlung und Hauptdienstbesprechung der Feuerwehr",
+      "subtitle": "",
+      "dateStart": "2027-01-09T18:00:00Z",
+      "dateEnd": "2027-01-09T21:00:00Z",
+      "allDay": false,
+      "location": "Feuerwehrhaus, Auf dem Kampe 10, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "63920be3c5bfe40870dae387",
+      "calendarId": "63920b37cd99a40b7f17fe28",
+      "title": "Gelber Sack",
+      "subtitle": "",
+      "dateStart": "2027-01-11T05:00:00Z",
+      "dateEnd": "2027-01-11T06:00:00Z",
+      "allDay": false,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "639328abd9afc31702774aee",
+      "calendarId": "63920b37cd99a40b7f17fe28",
+      "title": "Graue Tonne",
+      "subtitle": "",
+      "dateStart": "2027-01-12T05:00:00Z",
+      "dateEnd": "2027-01-12T06:00:00Z",
+      "allDay": false,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c55dc21bbac1efddaee3",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Seniorennachmittag",
+      "subtitle": "",
+      "dateStart": "2027-01-12T14:00:00Z",
+      "dateEnd": "2027-01-12T17:00:00Z",
+      "allDay": false,
+      "location": "Pfarrheim, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b30b6790c671b5cb309d39b",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hl. Messe",
+      "subtitle": "",
+      "dateStart": "2027-01-12T18:00:00Z",
+      "dateEnd": "2027-01-12T18:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c58e5c80eb3b8187dcfb",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Geburtstagskaffee",
+      "subtitle": "",
+      "dateStart": "2027-01-16T23:00:00Z",
+      "dateEnd": "2027-01-17T22:59:59.999Z",
+      "allDay": true,
+      "location": "Pfarrheim, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b30b6790c671b5cb309d39c",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hl. Messe",
+      "subtitle": "",
+      "dateStart": "2027-01-19T18:00:00Z",
+      "dateEnd": "2027-01-19T18:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "63920be3c5bfe40870dae388",
+      "calendarId": "63920b37cd99a40b7f17fe28",
+      "title": "Gelber Sack",
+      "subtitle": "",
+      "dateStart": "2027-01-25T05:00:00Z",
+      "dateEnd": "2027-01-25T06:00:00Z",
+      "allDay": false,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "63932864c5bfe40870dc5c32",
+      "calendarId": "63920b37cd99a40b7f17fe28",
+      "title": "Grüne Tonne",
+      "subtitle": "",
+      "dateStart": "2027-01-26T05:00:00Z",
+      "dateEnd": "2027-01-26T06:00:00Z",
+      "allDay": false,
+      "location": "",
+      "detailLink": ""
+    },
+    {
+      "id": "6b30b6790c671b5cb309d39d",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hl. Messe",
+      "subtitle": "",
+      "dateStart": "2027-01-26T18:00:00Z",
+      "dateEnd": "2027-01-26T18:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c5f097fa4eb9249f87f1",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Welcome-Abend Familie Hettwer",
+      "subtitle": "Kneipenquiz in der Halle",
+      "dateStart": "2027-01-29T18:00:00Z",
+      "dateEnd": "2027-01-29T21:00:00Z",
+      "allDay": false,
+      "location": "Schützenhalle der St. Sebastian Schützenbruderschaft, Schützenstraße 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b30b6790c671b5cb309d39e",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hl. Messe",
+      "subtitle": "",
+      "dateStart": "2027-02-02T18:00:00Z",
+      "dateEnd": "2027-02-02T18:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c61bc21bbac1efddaf4a",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Lichtmess mit Sektempfang",
+      "subtitle": "",
+      "dateStart": "2027-02-07T08:30:00Z",
+      "dateEnd": "2027-02-07T10:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
       "detailLink": ""
     }
   ]
