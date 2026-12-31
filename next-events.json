@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-31T07:07:24.475028+00:00",
+  "checked_at": "2026-12-31T15:38:10.329954+00:00",
   "count": 20,
   "events": [
     {
@@ -23,6 +23,17 @@
       "dateEnd": "2027-01-02T22:59:59.999Z",
       "allDay": true,
       "location": "Dorfladen Hagen, Hagener Straße, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b363ba077907daea4685951",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hochamt",
+      "subtitle": "",
+      "dateStart": "2027-01-03T08:30:00Z",
+      "dateEnd": "2027-01-03T09:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
       "detailLink": ""
     },
     {
@@ -56,6 +67,17 @@
       "dateEnd": "2027-01-07T20:00:00Z",
       "allDay": false,
       "location": "Pfarrheim, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6b3647c13e7d0caf5272ba50",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Aussendungsfeier der Sternsinger",
+      "subtitle": "",
+      "dateStart": "2027-01-08T15:30:00Z",
+      "dateEnd": "2027-01-08T16:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
       "detailLink": ""
     },
     {
@@ -147,6 +169,17 @@
       "detailLink": ""
     },
     {
+      "id": "6b363f583e7d0caf52722376",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Hochamt",
+      "subtitle": "",
+      "dateStart": "2027-01-24T08:30:00Z",
+      "dateEnd": "2027-01-24T09:30:00Z",
+      "allDay": false,
+      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
       "id": "63920be3c5bfe40870dae388",
       "calendarId": "63920b37cd99a40b7f17fe28",
       "title": "Gelber Sack",
@@ -188,39 +221,6 @@
       "dateEnd": "2027-01-29T21:00:00Z",
       "allDay": false,
       "location": "Schützenhalle der St. Sebastian Schützenbruderschaft, Schützenstraße 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
-    {
-      "id": "6b30b6790c671b5cb309d39e",
-      "calendarId": "6329b0e6ff52ef13c6a86e2e",
-      "title": "Hl. Messe",
-      "subtitle": "",
-      "dateStart": "2027-02-02T18:00:00Z",
-      "dateEnd": "2027-02-02T18:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
-    {
-      "id": "6af6c61bc21bbac1efddaf4a",
-      "calendarId": "6329b0e6ff52ef13c6a86e2e",
-      "title": "Lichtmess mit Sektempfang",
-      "subtitle": "",
-      "dateStart": "2027-02-07T08:30:00Z",
-      "dateEnd": "2027-02-07T10:30:00Z",
-      "allDay": false,
-      "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
-      "detailLink": ""
-    },
-    {
-      "id": "63920be3c5bfe40870dae389",
-      "calendarId": "63920b37cd99a40b7f17fe28",
-      "title": "Gelber Sack",
-      "subtitle": "",
-      "dateStart": "2027-02-08T05:00:00Z",
-      "dateEnd": "2027-02-08T06:00:00Z",
-      "allDay": false,
-      "location": "",
       "detailLink": ""
     }
   ]
