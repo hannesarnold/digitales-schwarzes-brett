@@ -1,19 +1,8 @@
 {
   "status": "ok",
-  "checked_at": "2026-12-31T22:04:53.415189+00:00",
+  "checked_at": "2027-01-01T03:03:52.752971+00:00",
   "count": 20,
   "events": [
-    {
-      "id": "6b327b6600ecccf1a20410ea",
-      "calendarId": "6329b0e6ff52ef13c6a86e2e",
-      "title": "Dorfladen bis 12:30 Uhr geöffnet (Silvester)",
-      "subtitle": "",
-      "dateStart": "2026-12-30T23:00:00Z",
-      "dateEnd": "2026-12-31T22:59:59.999Z",
-      "allDay": true,
-      "location": "",
-      "detailLink": ""
-    },
     {
       "id": "6b327ab000ecccf1a203fd82",
       "calendarId": "6329b0e6ff52ef13c6a86e2e",
@@ -221,6 +210,17 @@
       "dateEnd": "2027-01-26T18:30:00Z",
       "allDay": false,
       "location": "Kirche, Brückenplatz 3, Sundern (Sauerland)",
+      "detailLink": ""
+    },
+    {
+      "id": "6af6c5f097fa4eb9249f87f1",
+      "calendarId": "6329b0e6ff52ef13c6a86e2e",
+      "title": "Welcome-Abend Familie Hettwer",
+      "subtitle": "Kneipenquiz in der Halle",
+      "dateStart": "2027-01-29T18:00:00Z",
+      "dateEnd": "2027-01-29T21:00:00Z",
+      "allDay": false,
+      "location": "Schützenhalle der St. Sebastian Schützenbruderschaft, Schützenstraße 3, Sundern (Sauerland)",
       "detailLink": ""
     }
   ]
